@@ -721,8 +721,8 @@ void remmina_protocol_widget_send_clip_strokes(GtkClipboard *clipboard, const gc
 				iter = g_utf8_find_next_char(iter, NULL);
 			}
 			g_free(keyvals);
+			g_free(text); 
 		}
-		g_free(text);
 	}
 	return;
 }
