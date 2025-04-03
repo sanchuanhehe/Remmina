@@ -636,6 +636,9 @@ void remmina_protocol_widget_send_clip_strokes(GtkClipboard *clipboard, const gc
 		return;
 	}
 	gchar *text = g_utf8_normalize(clip_text, -1, G_NORMALIZE_DEFAULT_COMPOSE);
+	if (!text) {
+		return;
+	}
 	guint *keyvals;
 	gint i;
 	GdkKeymap *keymap = gdk_keymap_get_for_display(gdk_display_get_default());
@@ -671,10 +674,13 @@ void remmina_protocol_widget_send_clip_strokes(GtkClipboard *clipboard, const gc
 										    text_replaces[i].replace));
 				REMMINA_DEBUG("Text clipboard after replacement is \'%s\'", text);
 			}
+			if (!text) {
+				return;
+			}
 			gchar *iter = text;
 			REMMINA_DEBUG("Iter: %s", iter),
 			keyvals = (guint *)g_malloc(strlen(text));
-			while (TRUE) {
+			while (keyvals) {
 				/* Process each character in the keystrokes */
 				character = g_utf8_get_char_validated(iter, -1);
 				REMMINA_DEBUG("Char: U+%04" G_GINT32_FORMAT"X", character);
@@ -721,8 +727,8 @@ void remmina_protocol_widget_send_clip_strokes(GtkClipboard *clipboard, const gc
 				iter = g_utf8_find_next_char(iter, NULL);
 			}
 			g_free(keyvals);
+			g_free(text);
 		}
-		g_free(text);
 	}
 	return;
 }
