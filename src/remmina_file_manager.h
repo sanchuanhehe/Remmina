@@ -40,10 +40,10 @@
 G_BEGIN_DECLS
 
 typedef struct _RemminaGroupData {
-	gchar * name;
-	gchar * group;
-	gchar * datetime;
-	gchar * labels;
+  gchar *name;
+  gchar *group;
+  gchar *datetime;
+  gchar *labels;
 } RemminaGroupData;
 
 /* Initialize */

@@ -32,8 +32,8 @@
 
 
 set(REMMINA_PLUGIN_WWW_SRCS
-	www_utils.c
-	www_utils.h
+        www_utils.c
+        www_utils.h
         www_config.h
         www_plugin.c
         www_plugin.h
@@ -46,27 +46,27 @@ set_target_properties(remmina-plugin-www PROPERTIES NO_SONAME 1)
 add_definitions(${WEBKIT2GTK_CFLAGS_OTHER})
 
 find_required_package(LIBSOUP)
-if(LIBSOUP_FOUND)
+if (LIBSOUP_FOUND)
     include_directories(${REMMINA_COMMON_INCLUDE_DIRS} ${WEBKIT2GTK_INCLUDE_DIRS} ${LIBSOUP_INCLUDE_DIRS})
     target_link_libraries(remmina-plugin-www ${REMMINA_COMMON_LIBRARIES} ${LIBSOUP_LIBRARIES} ${WEBKIT2GTK_LIBRARIES})
-else()
+else ()
     message(FATAL_ERROR "libsoup library not found")
-endif()
+endif ()
 
 install(TARGETS remmina-plugin-www DESTINATION ${REMMINA_PLUGINDIR})
 
 install(FILES
-    scalable/emblems/org.remmina.Remmina-www-symbolic.svg
-    DESTINATION ${APPICONSCALE_EMBLEMS_DIR})
+        scalable/emblems/org.remmina.Remmina-www-symbolic.svg
+        DESTINATION ${APPICONSCALE_EMBLEMS_DIR})
 
-if(WITH_ICON_CACHE)
+if (WITH_ICON_CACHE)
     gtk_update_icon_cache("${REMMINA_DATADIR}/icons/hicolor")
-endif()
+endif ()
 
 # In the feature we will have more resources to add, so I use a GLOB
 file(GLOB WWW_RES_FILES "${CMAKE_CURRENT_SOURCE_DIR}/resources/js/www-js.js")
-foreach(ITEM ${WWW_RES_FILES})
-    list( APPEND FILES_TO_DEPLOY "${ITEM}" )
-endforeach()
-install( FILES ${FILES_TO_DEPLOY} DESTINATION "${REMMINA_RESDIR}" )
+foreach (ITEM ${WWW_RES_FILES})
+    list(APPEND FILES_TO_DEPLOY "${ITEM}")
+endforeach ()
+install(FILES ${FILES_TO_DEPLOY} DESTINATION "${REMMINA_RESDIR}")
 

@@ -34,27 +34,25 @@
 /**
  * @file 	python_wrapper_remmina.h
  *
- * @brief 	Contains the implementation of the Python module 'remmina', provided to interface with the application from
- * 			the Python plugin source.
+ * @brief 	Contains the implementation of the Python module 'remmina',
+ * provided to interface with the application from the Python plugin source.
  *
- * @detail 	In contrast to the wrapper functions that exist in the plugin specialisation files (e.g.
- * 			python_wrapper_protocol.c or python_wrapper_entry.c), this file contains the API for the
- * 			communication in the direction, from Python to Remmina. This means, if in the Python plugin a function
- * 			is called, that is defined in Remmina, C code, at least in this file, is executed.
+ * @detail 	In contrast to the wrapper functions that exist in the plugin
+ * specialisation files (e.g. python_wrapper_protocol.c or
+ * python_wrapper_entry.c), this file contains the API for the communication in
+ * the direction, from Python to Remmina. This means, if in the Python plugin a
+ * function is called, that is defined in Remmina, C code, at least in this
+ * file, is executed.
  */
 
 #pragma once
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // I N C L U D E S
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #include "python_wrapper_common.h"
 #include "python_wrapper_protocol_widget.h"
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // A P I
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 G_BEGIN_DECLS
 
@@ -64,15 +62,17 @@ G_BEGIN_DECLS
 void python_wrapper_module_init(void);
 
 /**
- * @brief 	Returns a pointer to the Python instance, mapped to the RemminaProtocolWidget or null if not found.
+ * @brief 	Returns a pointer to the Python instance, mapped to the
+ * RemminaProtocolWidget or null if not found.
  *
  * @param 	gp The widget that is owned by the plugin that should be found.
  *
- * @details Remmina expects this callback function to be part of one plugin, which is the reason no instance information
- * 			is explicitly passed. To bridge that, this function can be used to retrieve the very plugin instance owning
+ * @details Remmina expects this callback function to be part of one plugin,
+ * which is the reason no instance information is explicitly passed. To bridge
+ * that, this function can be used to retrieve the very plugin instance owning
  * 			the given RemminaProtocolWidget.
  */
-PyPlugin* python_wrapper_module_get_plugin(RemminaProtocolWidget* gp);
+PyPlugin *python_wrapper_module_get_plugin(RemminaProtocolWidget *gp);
 
 /**
  * @brief 	Converts the PyObject to RemminaProtocolSetting.
@@ -80,7 +80,8 @@ PyPlugin* python_wrapper_module_get_plugin(RemminaProtocolWidget* gp);
  * @param 	dest A target for the converted value.
  * @param 	setting The source value to convert.
  */
-void python_wrapper_to_protocol_setting(RemminaProtocolSetting* dest, PyObject* setting);
+void python_wrapper_to_protocol_setting(RemminaProtocolSetting *dest,
+                                        PyObject *setting);
 
 /**
  * @brief 	Converts the PyObject to RemminaProtocolFeature.
@@ -88,6 +89,7 @@ void python_wrapper_to_protocol_setting(RemminaProtocolSetting* dest, PyObject* 
  * @param 	dest A target for the converted value.
  * @param 	setting The source value to convert.
  */
-void python_wrapper_to_protocol_feature(RemminaProtocolFeature* dest, PyObject* feature);
+void python_wrapper_to_protocol_feature(RemminaProtocolFeature *dest,
+                                        PyObject *feature);
 
 G_END_DECLS

@@ -36,12 +36,13 @@
 
 #pragma once
 
-#include <glib.h>
 #include "remmina_protocol_widget.h"
+#include <glib.h>
 
 G_BEGIN_DECLS
 
 void remmina_sftp_plugin_register(void);
-gboolean remmina_plugin_sftp_start_direct_tunnel(RemminaProtocolWidget *gp, char **phost, int *pport);
+gboolean remmina_plugin_sftp_start_direct_tunnel(RemminaProtocolWidget *gp,
+                                                 char **phost, int *pport);
 
 G_END_DECLS

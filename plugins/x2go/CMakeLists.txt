@@ -36,9 +36,9 @@
 #  files in the program, then also delete it here.
 
 set(REMMINA_PLUGIN_X2GO_SRCS
-    x2go_plugin.c
-    x2go_plugin.h
-    )
+        x2go_plugin.c
+        x2go_plugin.h
+)
 
 add_library(remmina-plugin-x2go MODULE ${REMMINA_PLUGIN_X2GO_SRCS})
 set_target_properties(remmina-plugin-x2go PROPERTIES PREFIX "")
@@ -47,20 +47,20 @@ set_target_properties(remmina-plugin-x2go PROPERTIES NO_SONAME 1)
 find_package(X11)
 
 include_directories(${REMMINA_COMMON_INCLUDE_DIRS}
-    ${XKBFILE_INCLUDE_DIRS} ${LIBSSH_INCLUDE_DIRS})
+        ${XKBFILE_INCLUDE_DIRS} ${LIBSSH_INCLUDE_DIRS})
 target_link_libraries(remmina-plugin-x2go
-    ${REMMINA_COMMON_LIBRARIES}
-    ${XKBFILE_LIBRARIES}
-    ${LIBSSH_LIBRARIES}
-    ${X11_X11_LIB})
+        ${REMMINA_COMMON_LIBRARIES}
+        ${XKBFILE_LIBRARIES}
+        ${LIBSSH_LIBRARIES}
+        ${X11_X11_LIB})
 
 install(TARGETS remmina-plugin-x2go DESTINATION ${REMMINA_PLUGINDIR})
 
 install(FILES
-    scalable/emblems/org.remmina.Remmina-x2go-ssh-symbolic.svg
-    scalable/emblems/org.remmina.Remmina-x2go-symbolic.svg
-    DESTINATION ${APPICONSCALE_EMBLEMS_DIR})
+        scalable/emblems/org.remmina.Remmina-x2go-ssh-symbolic.svg
+        scalable/emblems/org.remmina.Remmina-x2go-symbolic.svg
+        DESTINATION ${APPICONSCALE_EMBLEMS_DIR})
 
-if(WITH_ICON_CACHE)
+if (WITH_ICON_CACHE)
     gtk_update_icon_cache("${REMMINA_DATADIR}/icons/hicolor")
-endif()
+endif ()

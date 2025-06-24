@@ -1,6 +1,7 @@
 /*
  * Remmina - The GTK+ Remote Desktop Client
- * Copyright (C) 2014-2023 Antenore Gatta, Giovanni Panozzo, Mathias Winterhalter (ToolsDevler)
+ * Copyright (C) 2014-2023 Antenore Gatta, Giovanni Panozzo, Mathias
+ * Winterhalter (ToolsDevler)
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -34,16 +35,15 @@
 /**
  * @file 	python_wrapper_entry.h
  *
- * @brief	Contains the specialisation of RemminaPluginEntry plugins in Python.
+ * @brief	Contains the specialisation of RemminaPluginEntry plugins in
+ * Python.
  */
 
 #pragma once
 
 #include "python_wrapper_common.h"
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A P I
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// API
 
 G_BEGIN_DECLS
 
@@ -53,11 +53,11 @@ G_BEGIN_DECLS
 void python_wrapper_entry_init(void);
 
 /**
- * @brief	Creates a new instance of the RemminaPluginEntry, initializes its members and references the wrapper
- * 			functions.
+ * @brief	Creates a new instance of the RemminaPluginEntry, initializes
+ * its members and references the wrapper functions.
  * @param 	instance The instance of the Python plugin.
  * @return	Returns a new instance of the RemminaPlugin (must be freed!).
  */
-RemminaPlugin* python_wrapper_create_entry_plugin(PyPlugin* instance);
+RemminaPlugin *python_wrapper_create_entry_plugin(PyPlugin *instance);
 
 G_END_DECLS

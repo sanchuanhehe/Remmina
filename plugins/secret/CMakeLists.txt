@@ -33,7 +33,7 @@
 
 
 find_suggested_package(Libsecret)
-if(LIBSECRET_FOUND)
+if (LIBSECRET_FOUND)
     set(REMMINA_PLUGIN_SECRET_SRCS src/glibsecret_plugin.c)
 
     add_library(remmina-plugin-secret MODULE ${REMMINA_PLUGIN_SECRET_SRCS})
@@ -47,4 +47,4 @@ if(LIBSECRET_FOUND)
     target_link_libraries(remmina-plugin-secret ${LIBSECRET_LIBRARIES} ${GLIB_LIBRARY})
 
     install(TARGETS remmina-plugin-secret DESTINATION ${REMMINA_PLUGINDIR})
-endif()
+endif ()

@@ -30,57 +30,57 @@
 find_package(PkgConfig)
 
 set(ATK_DEPS
-  GLib)
+        GLib)
 
-if(PKG_CONFIG_FOUND)
-  pkg_search_module(ATK_PKG atk)
-endif()
+if (PKG_CONFIG_FOUND)
+    pkg_search_module(ATK_PKG atk)
+endif ()
 
 find_library(ATK_LIBRARY atk-1.0 HINTS ${ATK_PKG_LIBRARY_DIRS})
 set(ATK "atk-1.0")
 
-if(ATK_LIBRARY AND NOT ATK_FOUND)
-  add_library(${ATK} SHARED IMPORTED)
-  set_property(TARGET ${ATK} PROPERTY IMPORTED_LOCATION "${ATK_LIBRARY}")
-  set_property(TARGET ${ATK} PROPERTY INTERFACE_COMPILE_OPTIONS "${ATK_PKG_CFLAGS_OTHER}")
+if (ATK_LIBRARY AND NOT ATK_FOUND)
+    add_library(${ATK} SHARED IMPORTED)
+    set_property(TARGET ${ATK} PROPERTY IMPORTED_LOCATION "${ATK_LIBRARY}")
+    set_property(TARGET ${ATK} PROPERTY INTERFACE_COMPILE_OPTIONS "${ATK_PKG_CFLAGS_OTHER}")
 
-  find_path(ATK_INCLUDE_DIR "atk/atk.h"
-    HINTS ${ATK_PKG_INCLUDE_DIRS})
+    find_path(ATK_INCLUDE_DIR "atk/atk.h"
+            HINTS ${ATK_PKG_INCLUDE_DIRS})
 
-  if(ATK_INCLUDE_DIR)
-    file(STRINGS "${ATK_INCLUDE_DIR}/atk/atkversion.h" ATK_MAJOR_VERSION REGEX "^#define ATK_MAJOR_VERSION +\\(?([0-9]+)\\)?$")
-    string(REGEX REPLACE "^#define ATK_MAJOR_VERSION \\(([0-9]+)\\)$" "\\1" ATK_MAJOR_VERSION "${ATK_MAJOR_VERSION}")
-    file(STRINGS "${ATK_INCLUDE_DIR}/atk/atkversion.h" ATK_MINOR_VERSION REGEX "^#define ATK_MINOR_VERSION +\\(?([0-9]+)\\)?$")
-    string(REGEX REPLACE "^#define ATK_MINOR_VERSION \\(([0-9]+)\\)$" "\\1" ATK_MINOR_VERSION "${ATK_MINOR_VERSION}")
-    file(STRINGS "${ATK_INCLUDE_DIR}/atk/atkversion.h" ATK_MICRO_VERSION REGEX "^#define ATK_MICRO_VERSION +\\(?([0-9]+)\\)?$")
-    string(REGEX REPLACE "^#define ATK_MICRO_VERSION \\(([0-9]+)\\)$" "\\1" ATK_MICRO_VERSION "${ATK_MICRO_VERSION}")
-    set(ATK_VERSION "${ATK_MAJOR_VERSION}.${ATK_MINOR_VERSION}.${ATK_MICRO_VERSION}")
-    unset(ATK_MAJOR_VERSION)
-    unset(ATK_MINOR_VERSION)
-    unset(ATK_MICRO_VERSION)
+    if (ATK_INCLUDE_DIR)
+        file(STRINGS "${ATK_INCLUDE_DIR}/atk/atkversion.h" ATK_MAJOR_VERSION REGEX "^#define ATK_MAJOR_VERSION +\\(?([0-9]+)\\)?$")
+        string(REGEX REPLACE "^#define ATK_MAJOR_VERSION \\(([0-9]+)\\)$" "\\1" ATK_MAJOR_VERSION "${ATK_MAJOR_VERSION}")
+        file(STRINGS "${ATK_INCLUDE_DIR}/atk/atkversion.h" ATK_MINOR_VERSION REGEX "^#define ATK_MINOR_VERSION +\\(?([0-9]+)\\)?$")
+        string(REGEX REPLACE "^#define ATK_MINOR_VERSION \\(([0-9]+)\\)$" "\\1" ATK_MINOR_VERSION "${ATK_MINOR_VERSION}")
+        file(STRINGS "${ATK_INCLUDE_DIR}/atk/atkversion.h" ATK_MICRO_VERSION REGEX "^#define ATK_MICRO_VERSION +\\(?([0-9]+)\\)?$")
+        string(REGEX REPLACE "^#define ATK_MICRO_VERSION \\(([0-9]+)\\)$" "\\1" ATK_MICRO_VERSION "${ATK_MICRO_VERSION}")
+        set(ATK_VERSION "${ATK_MAJOR_VERSION}.${ATK_MINOR_VERSION}.${ATK_MICRO_VERSION}")
+        unset(ATK_MAJOR_VERSION)
+        unset(ATK_MINOR_VERSION)
+        unset(ATK_MICRO_VERSION)
 
-    list(APPEND ATK_INCLUDE_DIRS ${ATK_INCLUDE_DIR})
-    set_property(TARGET ${ATK} PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${ATK_INCLUDE_DIR}")
-  endif()
-endif()
+        list(APPEND ATK_INCLUDE_DIRS ${ATK_INCLUDE_DIR})
+        set_property(TARGET ${ATK} PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${ATK_INCLUDE_DIR}")
+    endif ()
+endif ()
 
 set(ATK_DEPS_FOUND_VARS)
-foreach(atk_dep ${ATK_DEPS})
-  find_package(${atk_dep})
+foreach (atk_dep ${ATK_DEPS})
+    find_package(${atk_dep})
 
-  list(APPEND ATK_DEPS_FOUND_VARS "${atk_dep}_FOUND")
-  list(APPEND ATK_INCLUDE_DIRS ${${atk_dep}_INCLUDE_DIRS})
+    list(APPEND ATK_DEPS_FOUND_VARS "${atk_dep}_FOUND")
+    list(APPEND ATK_INCLUDE_DIRS ${${atk_dep}_INCLUDE_DIRS})
 
-  set_property (TARGET "${ATK}" APPEND PROPERTY INTERFACE_LINK_LIBRARIES "${${atk_dep}}")
-endforeach(atk_dep)
+    set_property(TARGET "${ATK}" APPEND PROPERTY INTERFACE_LINK_LIBRARIES "${${atk_dep}}")
+endforeach (atk_dep)
 
 include(FindPackageHandleStandardArgs)
 find_package_handle_standard_args(ATK
-    REQUIRED_VARS
-      ATK_LIBRARY
-      ATK_INCLUDE_DIRS
-      ${ATK_DEPS_FOUND_VARS}
-    VERSION_VAR
-      ATK_VERSION)
+        REQUIRED_VARS
+        ATK_LIBRARY
+        ATK_INCLUDE_DIRS
+        ${ATK_DEPS_FOUND_VARS}
+        VERSION_VAR
+        ATK_VERSION)
 
 unset(ATK_DEPS_FOUND_VARS)

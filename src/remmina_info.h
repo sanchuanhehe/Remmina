@@ -35,8 +35,8 @@
 
 #pragma once
 
-#include <glib.h>
 #include "json-glib/json-glib.h"
+#include <glib.h>
 
 G_BEGIN_DECLS
 
@@ -44,27 +44,25 @@ JsonNode *remmina_info_stats_get_all(void);
 JsonNode *remmina_info_stats_get_os_info(void);
 JsonNode *remmina_info_stats_get_python(void);
 JsonNode *remmina_info_stats_get_uid(void);
-gboolean  remmina_info_show_response(gpointer user_data);
+gboolean remmina_info_show_response(gpointer user_data);
 gpointer remmina_info_stats_collector();
 gboolean remmina_info_periodic_check(gpointer user_data);
 void remmina_info_schedule(void);
 
-typedef struct _RemminaInfoDialog
-{
-    GtkBuilder *builder;
-    GtkDialog  *dialog;
+typedef struct _RemminaInfoDialog {
+  GtkBuilder *builder;
+  GtkDialog *dialog;
 
-    GtkTextView *remmina_info_text_view;
-    GtkLabel    *remmina_info_label;
-    GtkButton   *remmina_info_button_close;
-    
-    gint retval;
+  GtkTextView *remmina_info_text_view;
+  GtkLabel *remmina_info_label;
+  GtkButton *remmina_info_button_close;
+
+  gint retval;
 } RemminaInfoDialog;
 
-typedef struct _RemminaInfoMessage
-{
-    const gchar *info_string;
-    const gchar *title_string;
+typedef struct _RemminaInfoMessage {
+  const gchar *info_string;
+  const gchar *title_string;
 
 } RemminaInfoMessage;
 

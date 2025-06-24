@@ -31,29 +31,29 @@
 #  files in the program, then also delete it here.
 
 set(REMMINA_PLUGIN_PYTHON_WRAPPER_SRCS
-    python_wrapper_common.c
-    python_wrapper_common.h
-    python_wrapper_entry.c
-    python_wrapper_entry.h
-    python_wrapper_file.c
-    python_wrapper_file.h
-    python_wrapper_plugin.c
-    python_wrapper_plugin.h
-    python_wrapper_pref.c
-    python_wrapper_pref.h
-    python_wrapper_protocol.c
-    python_wrapper_protocol.h
-    python_wrapper_protocol_widget.c
-    python_wrapper_protocol_widget.h
-    python_wrapper_remmina.c
-    python_wrapper_remmina.h
-    python_wrapper_remmina_file.c
-    python_wrapper_remmina_file.h
-    python_wrapper_secret.c
-    python_wrapper_secret.h
-    python_wrapper_tool.c
-    python_wrapper_tool.h
-    )
+        python_wrapper_common.c
+        python_wrapper_common.h
+        python_wrapper_entry.c
+        python_wrapper_entry.h
+        python_wrapper_file.c
+        python_wrapper_file.h
+        python_wrapper_plugin.c
+        python_wrapper_plugin.h
+        python_wrapper_pref.c
+        python_wrapper_pref.h
+        python_wrapper_protocol.c
+        python_wrapper_protocol.h
+        python_wrapper_protocol_widget.c
+        python_wrapper_protocol_widget.h
+        python_wrapper_remmina.c
+        python_wrapper_remmina.h
+        python_wrapper_remmina_file.c
+        python_wrapper_remmina_file.h
+        python_wrapper_secret.c
+        python_wrapper_secret.h
+        python_wrapper_tool.c
+        python_wrapper_tool.h
+)
 
 add_library(remmina-plugin-python_wrapper MODULE ${REMMINA_PLUGIN_PYTHON_WRAPPER_SRCS})
 set_target_properties(remmina-plugin-python_wrapper PROPERTIES PREFIX "")

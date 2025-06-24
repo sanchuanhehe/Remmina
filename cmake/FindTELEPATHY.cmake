@@ -22,8 +22,8 @@ pkg_check_modules(PC_TELEPATHY telepathy-glib)
 set(TELEPATHY_DEFINITIONS ${PC_TELEPATHY_CFLAGS_OTHER})
 
 find_path(TELEPATHY_INCLUDE_DIR NAMES telepathy-glib/telepathy-glib.h
-	HINTS ${PC_TELEPATHY_INCLUDEDIR} ${PC_TELEPATHY_INCLUDE_DIRS}
-	PATH_SUFFIXES telepathy-1.0)
+        HINTS ${PC_TELEPATHY_INCLUDEDIR} ${PC_TELEPATHY_INCLUDE_DIRS}
+        PATH_SUFFIXES telepathy-1.0)
 
 find_library(TELEPATHY_LIBRARY NAMES telepathy-glib)
 

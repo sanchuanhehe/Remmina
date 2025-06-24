@@ -33,8 +33,8 @@
  *
  */
 
-#include <gtk/gtk.h>
 #include "remmina/plugin.h"
+#include <gtk/gtk.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -45,7 +45,6 @@ void rp_kwallet_store_password(const char *key, const char *password);
 char *rp_kwallet_get_password(const char *key);
 void rp_kwallet_delete_password(const char *key);
 int rp_kwallet_is_service_available(void);
-
 
 #ifdef __cplusplus
 }

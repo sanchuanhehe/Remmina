@@ -35,7 +35,7 @@ set(REMMINA_PLUGIN_SPICE_SRCS
         spice_file.c
         spice_plugin_file_transfer.c
         spice_plugin_usb.c
-        )
+)
 
 add_library(remmina-plugin-spice MODULE ${REMMINA_PLUGIN_SPICE_SRCS})
 set_target_properties(remmina-plugin-spice PROPERTIES PREFIX "")
@@ -47,10 +47,10 @@ target_link_libraries(remmina-plugin-spice ${REMMINA_COMMON_LIBRARIES} ${SPICE_L
 install(TARGETS remmina-plugin-spice DESTINATION ${REMMINA_PLUGINDIR})
 
 install(FILES
-    scalable/emblems/org.remmina.Remmina-spice-ssh-symbolic.svg
-    scalable/emblems/org.remmina.Remmina-spice-symbolic.svg
-    DESTINATION ${APPICONSCALE_EMBLEMS_DIR})
+        scalable/emblems/org.remmina.Remmina-spice-ssh-symbolic.svg
+        scalable/emblems/org.remmina.Remmina-spice-symbolic.svg
+        DESTINATION ${APPICONSCALE_EMBLEMS_DIR})
 
-if(WITH_ICON_CACHE)
+if (WITH_ICON_CACHE)
     gtk_update_icon_cache("${REMMINA_DATADIR}/icons/hicolor")
-endif()
+endif ()

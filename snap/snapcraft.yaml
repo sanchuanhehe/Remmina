@@ -20,13 +20,13 @@ slots:
     name: org.remmina.Remmina
 
 environment:
-  SSH_AUTH_SOCK:    "${SNAP_DATA}/ssh-agent.socket"
-  SNAP_USER_DATA:   "${SNAP_REAL_HOME}/snap/${SNAP_NAME}/current"
+  SSH_AUTH_SOCK: "${SNAP_DATA}/ssh-agent.socket"
+  SNAP_USER_DATA: "${SNAP_REAL_HOME}/snap/${SNAP_NAME}/current"
 
 apps:
   remmina:
     command: usr/bin/remmina
-    extensions: [gnome]
+    extensions: [ gnome ]
     common-id: org.remmina.Remmina
     desktop: usr/share/applications/org.remmina.Remmina.desktop
     plugs:
@@ -78,7 +78,7 @@ parts:
   freerdp:
     plugin: cmake
     source: https://github.com/FreeRDP/FreeRDP.git
-    source-tag: 3.1.0
+    source-tag: 3.14.1
     source-depth: 1
     # override-build: |
     #   current_dir=$PWD
@@ -166,7 +166,7 @@ parts:
       - freerdp
     plugin: cmake
     source: .
-    parse-info: [usr/share/metainfo/org.remmina.Remmina.appdata.xml]
+    parse-info: [ usr/share/metainfo/org.remmina.Remmina.appdata.xml ]
     build-packages:
       - intltool
       - libappindicator3-dev
@@ -221,11 +221,14 @@ parts:
       - -DWITH_GVNC=ON
       - -DWITH_X2GO=ON
       - -DWITH_PYTHON=ON
-      - -DCMAKE_PREFIX_PATH=$CRAFT_STAGE/usr
       - -DSNAP_BUILD=on
 
       # XXX: This is an hack to have a kind of bind-mount with absolute prefix.
       - -DCMAKE_INSTALL_PREFIX=/snap/$CRAFT_PROJECT_NAME/current/usr
+
+    build-environment:
+      - CMAKE_PREFIX_PATH: $CRAFT_STAGE/usr
+
 
     organize:
       snap/remmina/current/usr: usr
@@ -285,9 +288,9 @@ parts:
       - -usr/lib/pkgconfig
       - -usr/lib/*/pkgconfig
   cleanup:
-    after: [freerdp, remmina, app]  
+    after: [ freerdp, remmina, app ]
     plugin: nil
-    build-snaps: [core22, gnome-42-2204, gtk-common-themes]  # List all content-snaps you're using here
+    build-snaps: [ core22, gnome-42-2204, gtk-common-themes ]  # List all content-snaps you're using here
     override-prime: |
       set -eux
       for snap in "core22" "gnome-42-2204" "gtk-common-themes"; do  # List all content-snaps you're using here

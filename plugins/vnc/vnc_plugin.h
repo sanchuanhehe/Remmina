@@ -38,121 +38,124 @@
 #ifndef __PLUGIN_CONFIG_H
 #define __PLUGIN_CONFIG_H
 
-#define VNC_PLUGIN_NAME        "VNC"
+#define VNC_PLUGIN_NAME "VNC"
 #define VNC_PLUGIN_DESCRIPTION N_("Remmina VNC Plugin")
-#define VNC_PLUGIN_VERSION     VERSION
-#define VNC_PLUGIN_APPICON     "org.remmina.Remmina-vnc-symbolic"
-#define VNC_PLUGIN_SSH_APPICON     "org.remmina.Remmina-vnc-ssh-symbolic"
-#define VNCI_PLUGIN_NAME        "VNCI"
+#define VNC_PLUGIN_VERSION VERSION
+#define VNC_PLUGIN_APPICON "org.remmina.Remmina-vnc-symbolic"
+#define VNC_PLUGIN_SSH_APPICON "org.remmina.Remmina-vnc-ssh-symbolic"
+#define VNCI_PLUGIN_NAME "VNCI"
 #define VNCI_PLUGIN_DESCRIPTION N_("Remmina VNC listener Plugin")
-#define VNCI_PLUGIN_VERSION     VERSION
-#define VNCI_PLUGIN_APPICON     "org.remmina.Remmina-vnc-symbolic"
-#define VNCI_PLUGIN_SSH_APPICON     "org.remmina.Remmina-vnc-ssh-symbolic"
+#define VNCI_PLUGIN_VERSION VERSION
+#define VNCI_PLUGIN_APPICON "org.remmina.Remmina-vnc-symbolic"
+#define VNCI_PLUGIN_SSH_APPICON "org.remmina.Remmina-vnc-ssh-symbolic"
 #endif
 
-#define REMMINA_PLUGIN_INFO(fmt, ...) \
-		remmina_plugin_service->_remmina_info(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_INFO(fmt, ...)                                          \
+  remmina_plugin_service->_remmina_info(__func__, fmt, ##__VA_ARGS__)
 
-#define REMMINA_PLUGIN_MESSAGE(fmt, ...) \
-		remmina_plugin_service->_remmina_message(__func, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_MESSAGE(fmt, ...)                                       \
+  remmina_plugin_service->_remmina_message(__func, fmt, ##__VA_ARGS__)
 
-#define REMMINA_PLUGIN_DEBUG(fmt, ...) \
-		remmina_plugin_service->_remmina_debug(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_DEBUG(fmt, ...)                                         \
+  remmina_plugin_service->_remmina_debug(__func__, fmt, ##__VA_ARGS__)
 
-#define REMMINA_PLUGIN_WARNING(fmt, ...) \
-		remmina_plugin_service->_remmina_warning(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_WARNING(fmt, ...)                                       \
+  remmina_plugin_service->_remmina_warning(__func__, fmt, ##__VA_ARGS__)
 
 /* This will intentionally crash Remmina */
-#define REMMINA_PLUGIN_ERROR(fmt, ...) \
-		remmina_plugin_service->_remmina_error(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_ERROR(fmt, ...)                                         \
+  remmina_plugin_service->_remmina_error(__func__, fmt, ##__VA_ARGS__)
 
-#define REMMINA_PLUGIN_CRITICAL(fmt, ...) \
-		remmina_plugin_service->_remmina_critical(__func__, fmt, ##__VA_ARGS__)
-#define REMMINA_PLUGIN_AUDIT(fmt, ...) \
-		remmina_plugin_service->_remmina_audit(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_CRITICAL(fmt, ...)                                      \
+  remmina_plugin_service->_remmina_critical(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_AUDIT(fmt, ...)                                         \
+  remmina_plugin_service->_remmina_audit(__func__, fmt, ##__VA_ARGS__)
 
-#define LIBVNCSERVER_CHECK_VERSION_VERSION(major,minor,patchlevel)                    \
-        (LIBVNC_INT_MAJOR > (major) ||                                       \
-        (LIBVNC_INT_MAJOR == (major) && LIBVNC_INT_MINOR > (minor)) || \
-        (LIBVNC_INT_MAJOR == (major) && LIBVNC_INT_MINOR == (minor) && \
-         LIBVNC_INT_PATCH >= (patchlevel)))
+#define LIBVNCSERVER_CHECK_VERSION_VERSION(major, minor, patchlevel)           \
+  (LIBVNC_INT_MAJOR > (major) ||                                               \
+   (LIBVNC_INT_MAJOR == (major) && LIBVNC_INT_MINOR > (minor)) ||              \
+   (LIBVNC_INT_MAJOR == (major) && LIBVNC_INT_MINOR == (minor) &&              \
+    LIBVNC_INT_PATCH >= (patchlevel)))
 
 typedef struct _RemminaPluginVncData {
-	/* Whether the user requests to connect/disconnect */
-	gboolean		connected;
-	/* Whether the vnc process is running */
-	gboolean		running;
-	/* Whether the initialization calls the authentication process */
-	gboolean		auth_called;
-	/* Whether it is the first attempt for authentication. Only first attempt will try to use cached credentials */
-	gboolean		auth_first;
+  /* Whether the user requests to connect/disconnect */
+  gboolean connected;
+  /* Whether the vnc process is running */
+  gboolean running;
+  /* Whether the initialization calls the authentication process */
+  gboolean auth_called;
+  /* Whether it is the first attempt for authentication. Only first attempt will
+   * try to use cached credentials */
+  gboolean auth_first;
 
-	GtkWidget *		drawing_area;
-	guchar *		vnc_buffer;
-	cairo_surface_t *	rgb_buffer;
+  GtkWidget *drawing_area;
+  guchar *vnc_buffer;
+  cairo_surface_t *rgb_buffer;
 
-	gint			queuedraw_x, queuedraw_y, queuedraw_w, queuedraw_h;
-	guint			queuedraw_handler;
+  gint queuedraw_x, queuedraw_y, queuedraw_w, queuedraw_h;
+  guint queuedraw_handler;
 
-	gulong			clipboard_handler;
-	GDateTime		*clipboard_timer;
+  gulong clipboard_handler;
+  GDateTime *clipboard_timer;
 
-	cairo_surface_t *	queuecursor_surface;
-	gint			queuecursor_x, queuecursor_y;
-	guint			queuecursor_handler;
+  cairo_surface_t *queuecursor_surface;
+  gint queuecursor_x, queuecursor_y;
+  guint queuecursor_handler;
 
-	gpointer		client;
-	gint			listen_sock;
+  gpointer client;
+  gint listen_sock;
 
-	gint			button_mask;
+  gint button_mask;
 
-	GPtrArray *		pressed_keys;
+  GPtrArray *pressed_keys;
 
-	pthread_mutex_t		vnc_event_queue_mutex;
-	GQueue *		vnc_event_queue;
-	gint			vnc_event_pipe[2];
+  pthread_mutex_t vnc_event_queue_mutex;
+  GQueue *vnc_event_queue;
+  gint vnc_event_pipe[2];
 
-	pthread_t		thread;
-	pthread_mutex_t		buffer_mutex;
+  pthread_t thread;
+  pthread_mutex_t buffer_mutex;
 
-	float		scroll_x_accumulator, scroll_y_accumulator;
+  float scroll_x_accumulator, scroll_y_accumulator;
 
 } RemminaPluginVncData;
 
 enum {
-	REMMINA_PLUGIN_VNC_EVENT_KEY,
-	REMMINA_PLUGIN_VNC_EVENT_POINTER,
-	REMMINA_PLUGIN_VNC_EVENT_CUTTEXT,
-	REMMINA_PLUGIN_VNC_EVENT_CHAT_OPEN,
-	REMMINA_PLUGIN_VNC_EVENT_CHAT_SEND,
-	REMMINA_PLUGIN_VNC_EVENT_CHAT_CLOSE
+  REMMINA_PLUGIN_VNC_EVENT_KEY,
+  REMMINA_PLUGIN_VNC_EVENT_POINTER,
+  REMMINA_PLUGIN_VNC_EVENT_CUTTEXT,
+  REMMINA_PLUGIN_VNC_EVENT_CHAT_OPEN,
+  REMMINA_PLUGIN_VNC_EVENT_CHAT_SEND,
+  REMMINA_PLUGIN_VNC_EVENT_CHAT_CLOSE
 };
 
 typedef struct _RemminaPluginVncEvent {
-	gint event_type;
-	union {
-		struct {
-			guint		keyval;
-			gboolean	pressed;
-		} key;
-		struct {
-			gint	x;
-			gint	y;
-			gint	button_mask;
-		} pointer;
-		struct {
-			gchar *text;
-		} text;
-	} event_data;
+  gint event_type;
+  union {
+    struct {
+      guint keyval;
+      gboolean pressed;
+    } key;
+    struct {
+      gint x;
+      gint y;
+      gint button_mask;
+    } pointer;
+    struct {
+      gchar *text;
+    } text;
+  } event_data;
 } RemminaPluginVncEvent;
 
 typedef struct _RemminaPluginVncCoordinates {
-	gint x, y;
+  gint x, y;
 } RemminaPluginVncCoordinates;
 
 G_BEGIN_DECLS
 
-/* --------- Support for execution on main thread of GUI functions -------------- */
-static void remmina_plugin_vnc_update_scale(RemminaProtocolWidget *gp, gboolean scale);
+/* --------- Support for execution on main thread of GUI functions
+ * -------------- */
+static void remmina_plugin_vnc_update_scale(RemminaProtocolWidget *gp,
+                                            gboolean scale);
 
 G_END_DECLS

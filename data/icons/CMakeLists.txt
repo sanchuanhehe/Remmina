@@ -36,42 +36,42 @@ set(APPICONSCALE_ACTIONS_DIR "${REMMINA_DATADIR}/icons/hicolor/scalable/actions"
 set(APPICONSCALE_EMBLEMS_DIR "${REMMINA_DATADIR}/icons/hicolor/scalable/emblems")
 
 set(APPICONSCALE_ACTIONS_DATA
-    scalable/actions/org.remmina.Remmina-camera-photo-symbolic.svg
-    scalable/actions/org.remmina.Remmina-connect-symbolic.svg
-    scalable/actions/org.remmina.Remmina-disconnect-symbolic.svg
-    scalable/actions/org.remmina.Remmina-document-save-symbolic.svg
-    scalable/actions/org.remmina.Remmina-document-send-symbolic.svg
-    scalable/actions/org.remmina.Remmina-duplicate-symbolic.svg
-    scalable/actions/org.remmina.Remmina-dynres-symbolic.svg
-    scalable/actions/org.remmina.Remmina-fit-window-symbolic.svg
-    scalable/actions/org.remmina.Remmina-fullscreen-symbolic.svg
-    scalable/actions/org.remmina.Remmina-multi-monitor-symbolic.svg
-    scalable/actions/org.remmina.Remmina-go-bottom-symbolic.svg
-    scalable/actions/org.remmina.Remmina-keyboard-symbolic.svg
-    scalable/actions/org.remmina.Remmina-pan-down-symbolic.svg
-    scalable/actions/org.remmina.Remmina-pan-up-symbolic.svg
-    scalable/actions/org.remmina.Remmina-pin-down-symbolic.svg
-    scalable/actions/org.remmina.Remmina-pin-up-symbolic.svg
-    scalable/actions/org.remmina.Remmina-preferences-system-symbolic.svg
-    scalable/actions/org.remmina.Remmina-reconnect-symbolic.svg
-    scalable/actions/org.remmina.Remmina-scale-symbolic.svg
-    scalable/actions/org.remmina.Remmina-switch-page-symbolic.svg
-    scalable/actions/org.remmina.Remmina-system-run-symbolic.svg
-    scalable/actions/org.remmina.Remmina-password-reveal-symbolic.svg
-    scalable/actions/org.remmina.Remmina-password-conceal-symbolic.svg
-    )
+        scalable/actions/org.remmina.Remmina-camera-photo-symbolic.svg
+        scalable/actions/org.remmina.Remmina-connect-symbolic.svg
+        scalable/actions/org.remmina.Remmina-disconnect-symbolic.svg
+        scalable/actions/org.remmina.Remmina-document-save-symbolic.svg
+        scalable/actions/org.remmina.Remmina-document-send-symbolic.svg
+        scalable/actions/org.remmina.Remmina-duplicate-symbolic.svg
+        scalable/actions/org.remmina.Remmina-dynres-symbolic.svg
+        scalable/actions/org.remmina.Remmina-fit-window-symbolic.svg
+        scalable/actions/org.remmina.Remmina-fullscreen-symbolic.svg
+        scalable/actions/org.remmina.Remmina-multi-monitor-symbolic.svg
+        scalable/actions/org.remmina.Remmina-go-bottom-symbolic.svg
+        scalable/actions/org.remmina.Remmina-keyboard-symbolic.svg
+        scalable/actions/org.remmina.Remmina-pan-down-symbolic.svg
+        scalable/actions/org.remmina.Remmina-pan-up-symbolic.svg
+        scalable/actions/org.remmina.Remmina-pin-down-symbolic.svg
+        scalable/actions/org.remmina.Remmina-pin-up-symbolic.svg
+        scalable/actions/org.remmina.Remmina-preferences-system-symbolic.svg
+        scalable/actions/org.remmina.Remmina-reconnect-symbolic.svg
+        scalable/actions/org.remmina.Remmina-scale-symbolic.svg
+        scalable/actions/org.remmina.Remmina-switch-page-symbolic.svg
+        scalable/actions/org.remmina.Remmina-system-run-symbolic.svg
+        scalable/actions/org.remmina.Remmina-password-reveal-symbolic.svg
+        scalable/actions/org.remmina.Remmina-password-conceal-symbolic.svg
+)
 
 set(APPICONSCALE_EMBLEMS_DATA
-    scalable/emblems/org.remmina.Remmina-sftp-symbolic.svg
-    scalable/emblems/org.remmina.Remmina-ssh-symbolic.svg
-    scalable/emblems/org.remmina.Remmina-status-red.svg
-    scalable/emblems/org.remmina.Remmina-status-grey.svg
-    scalable/emblems/org.remmina.Remmina-status-green.svg
-    )
+        scalable/emblems/org.remmina.Remmina-sftp-symbolic.svg
+        scalable/emblems/org.remmina.Remmina-ssh-symbolic.svg
+        scalable/emblems/org.remmina.Remmina-status-red.svg
+        scalable/emblems/org.remmina.Remmina-status-grey.svg
+        scalable/emblems/org.remmina.Remmina-status-green.svg
+)
 
 install(FILES ${APPICONSCALE_ACTIONS_DATA} DESTINATION ${APPICONSCALE_ACTIONS_DIR})
 install(FILES ${APPICONSCALE_EMBLEMS_DATA} DESTINATION ${APPICONSCALE_EMBLEMS_DIR})
 
-if(WITH_ICON_CACHE)
+if (WITH_ICON_CACHE)
     gtk_update_icon_cache("${REMMINA_DATADIR}/icons/hicolor")
-endif()
+endif ()

@@ -54,7 +54,7 @@ resource_rules:
           comment: |
             {{author}} This issue is now closed due to being marked as "needs attention" with no updates for a long time. Please re-open it if still relevant.
             CC {{assignees}}
-      
+
       - name: Unlabelled after 8 days
         conditions:
           date:

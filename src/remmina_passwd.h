@@ -34,22 +34,21 @@
 
 #pragma once
 
-#include <gtk/gtk.h>
 #include <glib.h>
+#include <gtk/gtk.h>
 
 typedef struct _RemminaPasswdDialog {
-	GtkBuilder *	builder;
-	GtkDialog *	dialog;
+  GtkBuilder *builder;
+  GtkDialog *dialog;
 
-	GtkEntry *	entry_password;
-	GtkEntry *	entry_verify;
-	GtkButton *	button_submit;
-	GtkButton *	button_cancel;
+  GtkEntry *entry_password;
+  GtkEntry *entry_verify;
+  GtkButton *button_submit;
+  GtkButton *button_cancel;
 
-	const gchar *	password;
+  const gchar *password;
 
 } RemminaPasswdDialog;
-
 
 G_BEGIN_DECLS
 

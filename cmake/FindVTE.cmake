@@ -17,27 +17,27 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, 
 # Boston, MA  02110-1301, USA.
 
-if(NOT _VTE_VERSION_NUM)
-	set(_VTE_LIB_NAME vte)
-	set(_VTE_VERSION vte)
-else()
-	if(${_VTE_VERSION_NUM} VERSION_LESS 2.91)
-		set(_VTE_LIB_NAME vte${_VTE_VERSION_NUM})
-	else()
-		set(_VTE_LIB_NAME vte-${_VTE_VERSION_NUM})
-	endif()
-	set(_VTE_VERSION vte-${_VTE_VERSION_NUM})
-endif()
+if (NOT _VTE_VERSION_NUM)
+    set(_VTE_LIB_NAME vte)
+    set(_VTE_VERSION vte)
+else ()
+    if (${_VTE_VERSION_NUM} VERSION_LESS 2.91)
+        set(_VTE_LIB_NAME vte${_VTE_VERSION_NUM})
+    else ()
+        set(_VTE_LIB_NAME vte-${_VTE_VERSION_NUM})
+    endif ()
+    set(_VTE_VERSION vte-${_VTE_VERSION_NUM})
+endif ()
 
-if(${_VTE_VERSION_NUM} VERSION_LESS 2.91)
-	string(REPLACE . _ _VTE_LIB_NAME ${_VTE_LIB_NAME})
-endif()
+if (${_VTE_VERSION_NUM} VERSION_LESS 2.91)
+    string(REPLACE . _ _VTE_LIB_NAME ${_VTE_LIB_NAME})
+endif ()
 
 pkg_check_modules(PC_VTE ${_VTE_VERSION})
 
 find_path(VTE_INCLUDE_DIR NAMES vte/vte.h
-	HINTS ${PC_VTE_INCLUDEDIR} ${PC_VTE_INCLUDE_DIRS}
-	PATH_SUFFIXES ${_VTE_VERSION})
+        HINTS ${PC_VTE_INCLUDEDIR} ${PC_VTE_INCLUDE_DIRS}
+        PATH_SUFFIXES ${_VTE_VERSION})
 
 find_library(VTE_LIBRARY NAMES ${_VTE_LIB_NAME})
 

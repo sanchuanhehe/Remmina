@@ -34,21 +34,21 @@
 
 #pragma once
 
-#include <sodium.h>
 #include <gtk/gtk.h>
+#include <sodium.h>
 
 #if SODIUM_VERSION_INT >= 90200
 typedef struct _RemminaUnlockDialog {
-	GtkBuilder *	builder;
-	GtkDialog *	dialog;
+  GtkBuilder *builder;
+  GtkDialog *dialog;
 
-	GtkEntry *	entry_unlock;
-	GtkButton *	button_unlock;
-	GtkButton *	button_unlock_cancel;
+  GtkEntry *entry_unlock;
+  GtkButton *button_unlock;
+  GtkButton *button_unlock_cancel;
 
-	gboolean	unlock_init;
+  gboolean unlock_init;
 
-	gint		retval;
+  gint retval;
 } RemminaUnlockDialog;
 
 extern GTimer *timer;

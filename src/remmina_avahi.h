@@ -42,10 +42,10 @@ G_BEGIN_DECLS
 typedef struct _RemminaAvahiPriv RemminaAvahiPriv;
 
 typedef struct _RemminaAvahi {
-	GHashTable *		discovered_services;
-	gboolean		started;
+  GHashTable *discovered_services;
+  gboolean started;
 
-	RemminaAvahiPriv *	priv;
+  RemminaAvahiPriv *priv;
 } RemminaAvahi;
 
 RemminaAvahi *remmina_avahi_new(void);

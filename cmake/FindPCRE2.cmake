@@ -24,33 +24,33 @@
 
 find_package(PkgConfig)
 
-if(PKG_CONFIG_FOUND)
+if (PKG_CONFIG_FOUND)
     pkg_check_modules(_PCRE2 libpcre2-8)
-endif(PKG_CONFIG_FOUND)
+endif (PKG_CONFIG_FOUND)
 
 find_library(PCRE2_LIB pcre
-    HINTS
-    ${_PCRE2_LIBRARY_DIRS}
-    ${COMMON_LIB_DIR}
+        HINTS
+        ${_PCRE2_LIBRARY_DIRS}
+        ${COMMON_LIB_DIR}
 )
 
-if(PCRE2_LIB)
+if (PCRE2_LIB)
     set(PCRE2_LIBRARIES ${PCRE2_LIB})
     message(STATUS "PCRE2-Libs: ${PCRE2_LIBRARIES}")
-endif()
+endif ()
 
 find_path(PCRE2_INCLUDE_DIR pcre2.h
-    PATHS
-    ${_PCRE2_INCLUDE_DIRS}
-    ${COMMON_INCLUDE_DIR}
+        PATHS
+        ${_PCRE2_INCLUDE_DIRS}
+        ${COMMON_INCLUDE_DIR}
 )
 
 
-if(PCRE2_INCLUDE_DIR)
+if (PCRE2_INCLUDE_DIR)
     set(PCRE2_INCLUDE_DIRS ${PCRE2_INCLUDE_DIR})
     message(STATUS "PCRE2-Include-Dirs: ${PCRE2_INCLUDE_DIRS}")
-endif()
+endif ()
 
-if(PCRE2_INCLUDE_DIRS)
+if (PCRE2_INCLUDE_DIRS)
     set(PCRE2_FOUND TRUE)
-endif()
+endif ()

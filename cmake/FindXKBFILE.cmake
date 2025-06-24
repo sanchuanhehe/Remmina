@@ -21,11 +21,11 @@ find_package(PkgConfig)
 pkg_check_modules(PC_XKBFILE xkbfile)
 
 find_path(XKBFILE_INCLUDE_DIR NAMES XKBfile.h
-	HINTS ${PC_XKBFILE_INCLUDEDIR} ${PC_XKBFILE_INCLUDE_DIRS}
-	PATH_SUFFIXES X11/extensions)
+        HINTS ${PC_XKBFILE_INCLUDEDIR} ${PC_XKBFILE_INCLUDE_DIRS}
+        PATH_SUFFIXES X11/extensions)
 
 find_library(XKBFILE_LIBRARY NAMES xkbfile
-	HINTS ${PC_XKBFILE_LIBDIR} ${PC_XKBFILE_LIBRARY_DIRS})
+        HINTS ${PC_XKBFILE_LIBDIR} ${PC_XKBFILE_LIBRARY_DIRS})
 
 include(FindPackageHandleStandardArgs)
 

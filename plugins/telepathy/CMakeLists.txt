@@ -36,7 +36,7 @@ set(REMMINA_PLUGIN_TELEPATHY_SRCS
         telepathy_plugin.c
         telepathy_handler.c
         telepathy_channel_handler.c
-        )
+)
 
 add_library(remmina-plugin-telepathy MODULE ${REMMINA_PLUGIN_TELEPATHY_SRCS})
 set_target_properties(remmina-plugin-telepathy PROPERTIES PREFIX "")
@@ -47,20 +47,20 @@ pkg_check_modules(PC_DBUS_GLIB dbus-glib-1)
 
 include_directories(${REMMINA_COMMON_INCLUDE_DIRS} ${TELEPATHY_INCLUDE_DIRS})
 target_link_libraries(remmina-plugin-telepathy ${REMMINA_COMMON_LIBRARIES}
-    ${TELEPATHY_LIBRARIES} ${PC_DBUS_GLIB_LIBRARIES})
+        ${TELEPATHY_LIBRARIES} ${PC_DBUS_GLIB_LIBRARIES})
 
 install(TARGETS remmina-plugin-telepathy DESTINATION ${REMMINA_PLUGINDIR})
 
 # Telepathy client file
 install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/Remmina.client
-    DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/telepathy/clients)
+        DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/telepathy/clients)
 
 # DBus activation file
-if(NOT REMMINA_BINARY_PATH)
+if (NOT REMMINA_BINARY_PATH)
     set(REMMINA_BINARY_PATH ${CMAKE_INSTALL_FULL_BINDIR}/remmina)
-endif()
+endif ()
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/org.freedesktop.Telepathy.Client.Remmina.service.in
-    ${CMAKE_CURRENT_BINARY_DIR}/org.freedesktop.Telepathy.Client.Remmina.service @ONLY)
+        ${CMAKE_CURRENT_BINARY_DIR}/org.freedesktop.Telepathy.Client.Remmina.service @ONLY)
 
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.freedesktop.Telepathy.Client.Remmina.service
-    DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/services)
+        DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/services)

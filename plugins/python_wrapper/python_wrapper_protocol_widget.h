@@ -34,16 +34,15 @@
 /**
  * @file 	python_wrapper_protocol_widget.h
  *
- * @brief	Contains the implementation of the widget handling used from the protocol plugin.
+ * @brief	Contains the implementation of the widget handling used from the
+ * protocol plugin.
  */
 
 #pragma once
 
 #include "python_wrapper_common.h"
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // A P I
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 G_BEGIN_DECLS
 
@@ -60,6 +59,6 @@ void python_wrapper_protocol_widget_type_ready(void);
 /**
  * Creates a new instance of PyRemminaProtocolWidget and initializes its fields.
  */
-PyRemminaProtocolWidget* python_wrapper_protocol_widget_create();
+PyRemminaProtocolWidget *python_wrapper_protocol_widget_create();
 
 G_END_DECLS

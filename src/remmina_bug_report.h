@@ -36,26 +36,27 @@
  */
 
 #pragma once
-#include <gtk/gtk.h>
 #include "json-glib/json-glib.h"
+#include <gtk/gtk.h>
 
 typedef struct _RemminaBugReportDialog {
-    GtkBuilder *builder;
-    GtkWidget  *dialog;
-    GtkButton  *bug_report_submit_button;
-    GtkEntry   *bug_report_name_entry;
-    GtkEntry   *bug_report_email_entry;
-    GtkEntry   *bug_report_title_entry;
-    GtkTextView *bug_report_description_textview;
-    GtkLabel   *bug_report_submit_status_label;
-    GtkCheckButton *bug_report_debug_data_check_button;
-    GtkCheckButton *bug_report_include_system_info_check_button;
+  GtkBuilder *builder;
+  GtkWidget *dialog;
+  GtkButton *bug_report_submit_button;
+  GtkEntry *bug_report_name_entry;
+  GtkEntry *bug_report_email_entry;
+  GtkEntry *bug_report_title_entry;
+  GtkTextView *bug_report_description_textview;
+  GtkLabel *bug_report_submit_status_label;
+  GtkCheckButton *bug_report_debug_data_check_button;
+  GtkCheckButton *bug_report_include_system_info_check_button;
 } RemminaBugReportDialog;
 
 G_BEGIN_DECLS
 
 void remmina_bug_report_open(GtkWindow *parent);
-void remmina_bug_report_dialog_on_action_submit(GSimpleAction *action, GVariant *param, gpointer data);
+void remmina_bug_report_dialog_on_action_submit(GSimpleAction *action,
+                                                GVariant *param, gpointer data);
 JsonNode *remmina_bug_report_get_all(void);
 
 G_END_DECLS
