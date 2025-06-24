@@ -31,62 +31,55 @@
  *  files in the program, then also delete it here.
  */
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// I N L U C E S
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// I N C L U D E S
 
 #include "python_wrapper_common.h"
 #include "python_wrapper_secret.h"
 #include "python_wrapper_remmina_file.h"
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A P I
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//  A P I
 
-void python_wrapper_secret_init(void)
-{
+void python_wrapper_secret_init(void) {
 	TRACE_CALL(__func__);
 }
 
-gboolean python_wrapper_secret_init_wrapper(RemminaSecretPlugin* instance)
-{
+gboolean python_wrapper_secret_init_wrapper(RemminaSecretPlugin *instance) {
 	TRACE_CALL(__func__);
 
-	PyPlugin* plugin = python_wrapper_get_plugin(instance->name);
-	PyObject* result = CallPythonMethod(plugin->instance, "init", NULL);
+	PyPlugin *plugin = python_wrapper_get_plugin(instance->name);
+	PyObject *result = CallPythonMethod(plugin->instance, "init", NULL);
 	return result == Py_None || result != Py_False;
 }
 
-gboolean python_wrapper_secret_is_service_available_wrapper(RemminaSecretPlugin* instance)
-{
+gboolean python_wrapper_secret_is_service_available_wrapper(RemminaSecretPlugin *instance) {
 	TRACE_CALL(__func__);
 
-	PyPlugin* plugin = python_wrapper_get_plugin(instance->name);
-	PyObject* result = CallPythonMethod(plugin->instance, "is_service_available", NULL);
+	PyPlugin *plugin = python_wrapper_get_plugin(instance->name);
+	PyObject *result = CallPythonMethod(plugin->instance, "is_service_available", NULL);
 	return result == Py_None || result != Py_False;
 }
 
 void
-python_wrapper_secret_store_password_wrapper(RemminaSecretPlugin* instance, RemminaFile* file, const gchar* key, const gchar* password)
-{
+python_wrapper_secret_store_password_wrapper(RemminaSecretPlugin *instance, RemminaFile *file, const gchar *key,
+                                             const gchar *password) {
 	TRACE_CALL(__func__);
 
-	PyPlugin* plugin = python_wrapper_get_plugin(instance->name);
+	PyPlugin *plugin = python_wrapper_get_plugin(instance->name);
 	CallPythonMethod(plugin
-		->instance, "store_password", "Oss", (PyObject*)python_wrapper_remmina_file_to_python(file), key, password);
+	                 ->instance, "store_password", "Oss", (PyObject*)python_wrapper_remmina_file_to_python(file), key,
+	                 password);
 }
 
-gchar*
-python_wrapper_secret_get_password_wrapper(RemminaSecretPlugin* instance, RemminaFile* file, const gchar* key)
-{
+gchar *
+python_wrapper_secret_get_password_wrapper(RemminaSecretPlugin *instance, RemminaFile *file, const gchar *key) {
 	TRACE_CALL(__func__);
 
-	PyPlugin* plugin = python_wrapper_get_plugin(instance->name);
-	PyObject* result = CallPythonMethod(plugin
-		->instance, "get_password", "Os", (PyObject*)python_wrapper_remmina_file_to_python(file), key);
+	PyPlugin *plugin = python_wrapper_get_plugin(instance->name);
+	PyObject *result = CallPythonMethod(plugin
+	                                    ->instance, "get_password", "Os",
+	                                    (PyObject*)python_wrapper_remmina_file_to_python(file), key);
 	Py_ssize_t len = PyUnicode_GetLength(result);
-	if (len == 0)
-	{
+	if (len == 0) {
 		return NULL;
 	}
 
@@ -94,27 +87,24 @@ python_wrapper_secret_get_password_wrapper(RemminaSecretPlugin* instance, Remmin
 }
 
 void
-python_wrapper_secret_delete_password_wrapper(RemminaSecretPlugin* instance, RemminaFile* file, const gchar* key)
-{
+python_wrapper_secret_delete_password_wrapper(RemminaSecretPlugin *instance, RemminaFile *file, const gchar *key) {
 	TRACE_CALL(__func__);
 
-	PyPlugin* plugin = python_wrapper_get_plugin(instance->name);
+	PyPlugin *plugin = python_wrapper_get_plugin(instance->name);
 	CallPythonMethod(plugin
-		->instance, "delete_password", "Os", (PyObject*)python_wrapper_remmina_file_to_python(file), key);
+	                 ->instance, "delete_password", "Os", (PyObject*)python_wrapper_remmina_file_to_python(file), key);
 }
 
-RemminaPlugin* python_wrapper_create_secret_plugin(PyPlugin* plugin)
-{
+RemminaPlugin *python_wrapper_create_secret_plugin(PyPlugin *plugin) {
 	TRACE_CALL(__func__);
 
-	PyObject* instance = plugin->instance;
+	PyObject *instance = plugin->instance;
 
-	if (!python_wrapper_check_attribute(instance, ATTR_NAME))
-	{
+	if (!python_wrapper_check_attribute(instance, ATTR_NAME)) {
 		return NULL;
 	}
 
-	RemminaSecretPlugin* remmina_plugin = (RemminaSecretPlugin*)python_wrapper_malloc(sizeof(RemminaSecretPlugin));
+	RemminaSecretPlugin *remmina_plugin = (RemminaSecretPlugin *) python_wrapper_malloc(sizeof(RemminaSecretPlugin));
 
 	remmina_plugin->type = REMMINA_PLUGIN_TYPE_SECRET;
 	remmina_plugin->domain = GETTEXT_PACKAGE;
@@ -130,9 +120,9 @@ RemminaPlugin* python_wrapper_create_secret_plugin(PyPlugin* plugin)
 	remmina_plugin->delete_password = python_wrapper_secret_delete_password_wrapper;
 
 	plugin->secret_plugin = remmina_plugin;
-	plugin->generic_plugin = (RemminaPlugin*)remmina_plugin;
+	plugin->generic_plugin = (RemminaPlugin *) remmina_plugin;
 
 	python_wrapper_add_plugin(plugin);
 
-	return (RemminaPlugin*)remmina_plugin;
+	return (RemminaPlugin *) remmina_plugin;
 }

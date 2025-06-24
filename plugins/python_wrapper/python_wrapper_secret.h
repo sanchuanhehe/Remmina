@@ -1,6 +1,7 @@
 /*
  * Remmina - The GTK+ Remote Desktop Client
- * Copyright (C) 2014-2021 Antenore Gatta, Giovanni Panozzo, Mathias Winterhalter (ToolsDevler)
+ * Copyright (C) 2014-2021 Antenore Gatta, Giovanni Panozzo, Mathias
+ * Winterhalter (ToolsDevler)
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -34,22 +35,21 @@
 /**
  * @file 	python_wrapper_entry.h
  *
- * @brief	Contains the specialisation of RemminaPluginEntry plugins in Python.
+ * @brief	Contains the specialisation of RemminaPluginEntry plugins in
+ * Python.
  */
 
 #pragma once
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// I N L U C E S
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
+/*
+ * I N C L U D E S
+ */
 #include "python_wrapper_common.h"
 #include "remmina/plugin.h"
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A P I
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
+/*
+ * A P I
+ */
 G_BEGIN_DECLS
 
 /**
@@ -58,11 +58,11 @@ G_BEGIN_DECLS
 void python_wrapper_secret_init(void);
 
 /**
- * @brief	Creates a new instance of the RemminaPluginSecret, initializes its members and references the wrapper
- * 			functions.
+ * @brief	Creates a new instance of the RemminaPluginSecret, initializes
+ * its members and references the wrapper functions.
  * @param 	instance The instance of the Python plugin.
  * @return	Returns a new instance of the RemminaPlugin (must be freed!).
  */
-RemminaPlugin* python_wrapper_create_secret_plugin(PyPlugin* instance);
+RemminaPlugin *python_wrapper_create_secret_plugin(PyPlugin *instance);
 
 G_END_DECLS

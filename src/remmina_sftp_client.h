@@ -46,26 +46,34 @@
 
 G_BEGIN_DECLS
 
-#define REMMINA_TYPE_SFTP_CLIENT               (remmina_sftp_client_get_type())
-#define REMMINA_SFTP_CLIENT(obj)               (G_TYPE_CHECK_INSTANCE_CAST((obj), REMMINA_TYPE_SFTP_CLIENT, RemminaSFTPClient))
-#define REMMINA_SFTP_CLIENT_CLASS(klass)       (G_TYPE_CHECK_CLASS_CAST((klass), REMMINA_TYPE_SFTP_CLIENT, RemminaSFTPClientClass))
-#define REMMINA_IS_SFTP_CLIENT(obj)            (G_TYPE_CHECK_INSTANCE_TYPE((obj), REMMINA_TYPE_SFTP_CLIENT))
-#define REMMINA_IS_SFTP_CLIENT_CLASS(klass)    (G_TYPE_CHECK_CLASS_TYPE((klass), REMMINA_TYPE_SFTP_CLIENT))
-#define REMMINA_SFTP_CLIENT_GET_CLASS(obj)     (G_TYPE_INSTANCE_GET_CLASS((obj), REMMINA_TYPE_SFTP_CLIENT, RemminaSFTPClientClass))
+#define REMMINA_TYPE_SFTP_CLIENT (remmina_sftp_client_get_type())
+#define REMMINA_SFTP_CLIENT(obj)                                               \
+  (G_TYPE_CHECK_INSTANCE_CAST((obj), REMMINA_TYPE_SFTP_CLIENT,                 \
+                              RemminaSFTPClient))
+#define REMMINA_SFTP_CLIENT_CLASS(klass)                                       \
+  (G_TYPE_CHECK_CLASS_CAST((klass), REMMINA_TYPE_SFTP_CLIENT,                  \
+                           RemminaSFTPClientClass))
+#define REMMINA_IS_SFTP_CLIENT(obj)                                            \
+  (G_TYPE_CHECK_INSTANCE_TYPE((obj), REMMINA_TYPE_SFTP_CLIENT))
+#define REMMINA_IS_SFTP_CLIENT_CLASS(klass)                                    \
+  (G_TYPE_CHECK_CLASS_TYPE((klass), REMMINA_TYPE_SFTP_CLIENT))
+#define REMMINA_SFTP_CLIENT_GET_CLASS(obj)                                     \
+  (G_TYPE_INSTANCE_GET_CLASS((obj), REMMINA_TYPE_SFTP_CLIENT,                  \
+                             RemminaSFTPClientClass))
 
 typedef struct _RemminaSFTPClient {
-	RemminaFTPClient	client;
+  RemminaFTPClient client;
 
-	RemminaSFTP *		sftp;
+  RemminaSFTP *sftp;
 
-	pthread_t		thread;
-	gint			taskid;
-	gboolean		thread_abort;
-	RemminaProtocolWidget * gp;
+  pthread_t thread;
+  gint taskid;
+  gboolean thread_abort;
+  RemminaProtocolWidget *gp;
 } RemminaSFTPClient;
 
 typedef struct _RemminaSFTPClientClass {
-	RemminaFTPClientClass parent_class;
+  RemminaFTPClientClass parent_class;
 } RemminaSFTPClientClass;
 
 GType remmina_sftp_client_get_type(void) G_GNUC_CONST;
@@ -73,8 +81,9 @@ GType remmina_sftp_client_get_type(void) G_GNUC_CONST;
 RemminaSFTPClient *remmina_sftp_client_new();
 
 void remmina_sftp_client_open(RemminaSFTPClient *client, RemminaSFTP *sftp);
-gint remmina_sftp_client_confirm_resume(RemminaSFTPClient *client, const gchar *path);
+gint remmina_sftp_client_confirm_resume(RemminaSFTPClient *client,
+                                        const gchar *path);
 
 G_END_DECLS
 
-#endif  /* HAVE_LIBSSH */
+#endif /* HAVE_LIBSSH */

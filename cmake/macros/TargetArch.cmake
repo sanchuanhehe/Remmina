@@ -76,7 +76,7 @@ set(archdetect_c_code "
 # will be treated as invalid architectures since they are no longer supported by Apple
 
 function(target_architecture output_var)
-    if(APPLE AND CMAKE_OSX_ARCHITECTURES)
+    if (APPLE AND CMAKE_OSX_ARCHITECTURES)
         # On OS X we use CMAKE_OSX_ARCHITECTURES *if* it was set
         # First let's normalize the order of the values
 
@@ -90,46 +90,46 @@ function(target_architecture output_var)
         # On OS X 10.6+ the default is x86_64 if the CPU supports it, i386 otherwise.
 
         LIST(LENGTH CMAKE_OSX_ARCHITECTURES osx_arch_num)
-        if(NOT (osx_arch_num EQUAL 1))
+        if (NOT (osx_arch_num EQUAL 1))
             message(FATAL_ERROR "Currently ${CMAKE_PROJECT_NAME} does not support multiple architectures in CMAKE_OSX_ARCHITECTURES")
-        endif()
+        endif ()
 
-        foreach(osx_arch ${CMAKE_OSX_ARCHITECTURES})
-            if("${osx_arch}" STREQUAL "ppc" AND ppc_support)
+        foreach (osx_arch ${CMAKE_OSX_ARCHITECTURES})
+            if ("${osx_arch}" STREQUAL "ppc" AND ppc_support)
                 set(osx_arch_ppc TRUE)
-            elseif("${osx_arch}" STREQUAL "i386")
+            elseif ("${osx_arch}" STREQUAL "i386")
                 set(osx_arch_i386 TRUE)
-            elseif("${osx_arch}" STREQUAL "x86_64")
+            elseif ("${osx_arch}" STREQUAL "x86_64")
                 set(osx_arch_x86_64 TRUE)
-            elseif("${osx_arch}" STREQUAL "ppc64" AND ppc_support)
+            elseif ("${osx_arch}" STREQUAL "ppc64" AND ppc_support)
                 set(osx_arch_ppc64 TRUE)
-            else()
+            else ()
                 message(FATAL_ERROR "Invalid OS X arch name: ${osx_arch}")
-            endif()
-        endforeach()
+            endif ()
+        endforeach ()
 
         # Now add all the architectures in our normalized order
-        if(osx_arch_ppc)
+        if (osx_arch_ppc)
             list(APPEND ARCH ppc)
-        endif()
+        endif ()
 
-        if(osx_arch_i386)
+        if (osx_arch_i386)
             list(APPEND ARCH i386)
-        endif()
+        endif ()
 
-        if(osx_arch_x86_64)
+        if (osx_arch_x86_64)
             list(APPEND ARCH x86_64)
-        endif()
+        endif ()
 
-        if(osx_arch_ppc64)
+        if (osx_arch_ppc64)
             list(APPEND ARCH ppc64)
-        endif()
+        endif ()
 
         LIST(LENGTH ARCH osx_arch_num)
-        if(osx_arch_num LESS 1)
+        if (osx_arch_num LESS 1)
             message(FATAL_ERROR "Invalid CMAKE_OSX_ARCHITECTURES: ${CMAKE_OSX_ARCHITECTURES}")
-        endif()
-    else()
+        endif ()
+    else ()
         file(WRITE "${CMAKE_BINARY_DIR}/arch.c" "${archdetect_c_code}")
 
         enable_language(C)
@@ -143,12 +143,12 @@ function(target_architecture output_var)
         # way, we can detect the correct target architecture even when cross-compiling,
         # since the program itself never needs to be run (only the compiler/preprocessor)
         try_run(
-            run_result_unused
-            compile_result_unused
-            "${CMAKE_BINARY_DIR}"
-            "${CMAKE_BINARY_DIR}/arch.c"
-            COMPILE_OUTPUT_VARIABLE ARCH
-            CMAKE_FLAGS CMAKE_OSX_ARCHITECTURES=${CMAKE_OSX_ARCHITECTURES}
+                run_result_unused
+                compile_result_unused
+                "${CMAKE_BINARY_DIR}"
+                "${CMAKE_BINARY_DIR}/arch.c"
+                COMPILE_OUTPUT_VARIABLE ARCH
+                CMAKE_FLAGS CMAKE_OSX_ARCHITECTURES=${CMAKE_OSX_ARCHITECTURES}
         )
 
         # Parse the architecture name from the compiler output
@@ -162,8 +162,8 @@ function(target_architecture output_var)
         # to a typo in the code), then set it to unknown
         if (NOT ARCH)
             set(ARCH unknown)
-        endif()
-    endif()
+        endif ()
+    endif ()
 
     set(${output_var} "${ARCH}" PARENT_SCOPE)
 endfunction()

@@ -31,33 +31,31 @@
  *  files in the program, then also delete it here.
  */
 
-
 /**
  * @file 	python_wrapper_protocol.h
  *
- * @brief	Contains the implementation of the Python type remmina.RemminaFile.
+ * @brief	Contains the implementation of the Python type
+ * remmina.RemminaFile.
  */
 
 #pragma once
 
 #include "python_wrapper_common.h"
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // A P I
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 /**
- * Wrapper for a Python object that contains a pointer to an instance of RemminaFile.
+ * Wrapper for a Python object that contains a pointer to an instance of
+ * RemminaFile.
  */
-typedef struct
-{
-	PyObject_HEAD
-	RemminaFile* file;
+typedef struct {
+  PyObject_HEAD RemminaFile *file;
 } PyRemminaFile;
 
 void python_wrapper_remmina_init_types(void);
 
 /**
- * Converts the instance of RemminaFile to a Python object that can be passed to the Python engine.
+ * Converts the instance of RemminaFile to a Python object that can be passed to
+ * the Python engine.
  */
-PyRemminaFile* python_wrapper_remmina_file_to_python(RemminaFile* file);
+PyRemminaFile *python_wrapper_remmina_file_to_python(RemminaFile *file);

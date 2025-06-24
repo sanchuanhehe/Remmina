@@ -40,41 +40,48 @@
 #include <webkit2/webkit2.h>
 
 typedef enum {
-	WWW_WEB_VIEW_DOCUMENT_HTML,
-	WWW_WEB_VIEW_DOCUMENT_XML,
-	WWW_WEB_VIEW_DOCUMENT_IMAGE,
-	WWW_WEB_VIEW_DOCUMENT_OCTET_STREAM,
-	WWW_WEB_VIEW_DOCUMENT_OTHER
+  WWW_WEB_VIEW_DOCUMENT_HTML,
+  WWW_WEB_VIEW_DOCUMENT_XML,
+  WWW_WEB_VIEW_DOCUMENT_IMAGE,
+  WWW_WEB_VIEW_DOCUMENT_OCTET_STREAM,
+  WWW_WEB_VIEW_DOCUMENT_OTHER
 } WWWWebViewDocumentType;
 
 extern RemminaPluginService *remmina_plugin_service;
 
-#define REMMINA_PLUGIN_INFO(fmt, ...) \
-		remmina_plugin_service->_remmina_info(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_INFO(fmt, ...)                                          \
+  remmina_plugin_service->_remmina_info(__func__, fmt, ##__VA_ARGS__)
 
-#define REMMINA_PLUGIN_MESSAGE(fmt, ...) \
-		remmina_plugin_service->_remmina_message(__func, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_MESSAGE(fmt, ...)                                       \
+  remmina_plugin_service->_remmina_message(__func, fmt, ##__VA_ARGS__)
 
-#define REMMINA_PLUGIN_DEBUG(fmt, ...) \
-		remmina_plugin_service->_remmina_debug(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_DEBUG(fmt, ...)                                         \
+  remmina_plugin_service->_remmina_debug(__func__, fmt, ##__VA_ARGS__)
 
-#define REMMINA_PLUGIN_WARNING(fmt, ...) \
-		remmina_plugin_service->_remmina_warning(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_WARNING(fmt, ...)                                       \
+  remmina_plugin_service->_remmina_warning(__func__, fmt, ##__VA_ARGS__)
 
 /* This will intentionally crash Remmina */
-#define REMMINA_PLUGIN_ERROR(fmt, ...) \
-		remmina_plugin_service->_remmina_error(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_ERROR(fmt, ...)                                         \
+  remmina_plugin_service->_remmina_error(__func__, fmt, ##__VA_ARGS__)
 
-#define REMMINA_PLUGIN_CRITICAL(fmt, ...) \
-		remmina_plugin_service->_remmina_critical(__func__, fmt, ##__VA_ARGS__)
-#define REMMINA_PLUGIN_AUDIT(fmt, ...) \
-		remmina_plugin_service->_remmina_audit(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_CRITICAL(fmt, ...)                                      \
+  remmina_plugin_service->_remmina_critical(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_AUDIT(fmt, ...)                                         \
+  remmina_plugin_service->_remmina_audit(__func__, fmt, ##__VA_ARGS__)
 
 G_BEGIN_DECLS
-void remmina_plugin_www_decide_nav(WebKitPolicyDecision *decision, RemminaProtocolWidget *gp);
-void remmina_plugin_www_decide_newwin(WebKitPolicyDecision *decision, RemminaProtocolWidget *gp);
-gboolean remmina_plugin_www_decide_resource(WebKitPolicyDecision *decision, RemminaProtocolWidget *gp);
-void remmina_plugin_www_response_received(WebKitDownload *download, GParamSpec *ps, RemminaProtocolWidget *gp);
-void remmina_plugin_www_notify_download(WebKitDownload *download, gchar *destination, RemminaProtocolWidget *gp);
+void remmina_plugin_www_decide_nav(WebKitPolicyDecision *decision,
+                                   RemminaProtocolWidget *gp);
+void remmina_plugin_www_decide_newwin(WebKitPolicyDecision *decision,
+                                      RemminaProtocolWidget *gp);
+gboolean remmina_plugin_www_decide_resource(WebKitPolicyDecision *decision,
+                                            RemminaProtocolWidget *gp);
+void remmina_plugin_www_response_received(WebKitDownload *download,
+                                          GParamSpec *ps,
+                                          RemminaProtocolWidget *gp);
+void remmina_plugin_www_notify_download(WebKitDownload *download,
+                                        gchar *destination,
+                                        RemminaProtocolWidget *gp);
 
 G_END_DECLS

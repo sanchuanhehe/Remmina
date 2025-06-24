@@ -24,17 +24,17 @@ if (UPDATE_MIME_DATABASE_EXECUTABLE)
 
 else (UPDATE_MIME_DATABASE_EXECUTABLE)
 
-    include (MacroEnsureVersion)
+    include(MacroEnsureVersion)
 
-    find_program (UPDATE_MIME_DATABASE_EXECUTABLE NAMES update-mime-database)
+    find_program(UPDATE_MIME_DATABASE_EXECUTABLE NAMES update-mime-database)
 
     if (UPDATE_MIME_DATABASE_EXECUTABLE)
 
-        exec_program (${UPDATE_MIME_DATABASE_EXECUTABLE} ARGS -v RETURN_VALUE _null OUTPUT_VARIABLE _smiVersionRaw)
+        exec_program(${UPDATE_MIME_DATABASE_EXECUTABLE} ARGS -v RETURN_VALUE _null OUTPUT_VARIABLE _smiVersionRaw)
 
         string(REGEX REPLACE "update-mime-database \\([a-zA-Z\\-]+\\) ([0-9]\\.[0-9]+).*"
-            "\\1" smiVersion "${_smiVersionRaw}")
-        set (SHARED_MIME_INFO_FOUND TRUE)
+                "\\1" smiVersion "${_smiVersionRaw}")
+        set(SHARED_MIME_INFO_FOUND TRUE)
     endif (UPDATE_MIME_DATABASE_EXECUTABLE)
 
     if (SHARED_MIME_INFO_FOUND)
@@ -59,11 +59,11 @@ mark_as_advanced(UPDATE_MIME_DATABASE_EXECUTABLE)
 
 macro(UPDATE_XDG_MIMETYPES _path)
     get_filename_component(_xdgmimeDir "${_path}" NAME)
-    if("${_xdgmimeDir}" STREQUAL packages )
+    if ("${_xdgmimeDir}" STREQUAL packages)
         get_filename_component(_xdgmimeDir "${_path}" PATH)
-    else("${_xdgmimeDir}" STREQUAL packages )
+    else ("${_xdgmimeDir}" STREQUAL packages)
         set(_xdgmimeDir "${_path}")
-    endif("${_xdgmimeDir}" STREQUAL packages )
+    endif ("${_xdgmimeDir}" STREQUAL packages)
 
     install(CODE "
     set(DESTDIR_VALUE \"\$ENV{DESTDIR}\")
@@ -73,4 +73,4 @@ macro(UPDATE_XDG_MIMETYPES _path)
             WORKING_DIRECTORY \"${CMAKE_INSTALL_PREFIX}\")
     endif (NOT DESTDIR_VALUE)
     ")
-endmacro (UPDATE_XDG_MIMETYPES)
+endmacro(UPDATE_XDG_MIMETYPES)

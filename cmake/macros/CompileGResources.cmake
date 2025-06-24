@@ -23,8 +23,8 @@ function(COMPILE_GRESOURCES output xml_out)
     # TOPIXDATA_ALL, NO_TOPIXDATA_ALL     Overrides the TOPIXDATA flag in all
     #                                     registered resources.
     set(CG_OPTIONS COMPRESS_ALL NO_COMPRESS_ALL
-                   STRIPBLANKS_ALL NO_STRIPBLANKS_ALL
-                   TOPIXDATA_ALL NO_TOPIXDATA_ALL)
+            STRIPBLANKS_ALL NO_STRIPBLANKS_ALL
+            TOPIXDATA_ALL NO_TOPIXDATA_ALL)
 
     # Available one value options:
     # TYPE       Type of resource to create. Valid options are:
@@ -54,10 +54,10 @@ function(COMPILE_GRESOURCES output xml_out)
 
     # Parse the arguments.
     cmake_parse_arguments(CG_ARG
-                          "${CG_OPTIONS}"
-                          "${CG_ONEVALUEARGS}"
-                          "${CG_MULTIVALUEARGS}"
-                          "${ARGN}")
+            "${CG_OPTIONS}"
+            "${CG_ONEVALUEARGS}"
+            "${CG_MULTIVALUEARGS}"
+            "${ARGN}")
 
     # Variable to store the double-quote (") string. Since escaping
     # double-quotes in strings is not possible we need a helper variable that
@@ -71,7 +71,7 @@ function(COMPILE_GRESOURCES output xml_out)
         set(CG_WARNMSG "${CG_WARNMSG} parameters. Parameters are:")
         set(CG_WARNMSG "${CG_WARNMSG} ${CG_ARG_UNPARSED_ARGUMENTS}.")
         message(WARNING ${CG_WARNMSG})
-    endif()
+    endif ()
 
     # Check invocation validity depending on generation mode (EMBED_C, EMBED_H
     # or BUNDLE).
@@ -88,70 +88,70 @@ function(COMPILE_GRESOURCES output xml_out)
         # glib-compile-resources outputs a bundle when not specifying
         # something else.
         set(CG_TARGET_FILE_ENDING "gresource")
-    else()
+    else ()
         # Everything else is AUTO mode, determine from target file ending.
         if (CG_ARG_TARGET)
             set(CG_GENERATE_COMMAND_LINE "--generate")
-        else()
+        else ()
             set(CG_ERRMSG "AUTO mode given, but no target specified. Can't")
             set(CG_ERRMSG "${CG_ERRMSG} determine output type. In function")
             set(CG_ERRMSG "${CG_ERRMSG} COMPILE_GRESOURCES.")
             message(FATAL_ERROR ${CG_ERRMSG})
-        endif()
-    endif()
+        endif ()
+    endif ()
 
     # Check flag validity.
     if (CG_ARG_COMPRESS_ALL AND CG_ARG_NO_COMPRESS_ALL)
         set(CG_ERRMSG "COMPRESS_ALL and NO_COMPRESS_ALL simultaneously set. In")
         set(CG_ERRMSG "${CG_ERRMSG} function COMPILE_GRESOURCES.")
         message(FATAL_ERROR ${CG_ERRMSG})
-    endif()
+    endif ()
     if (CG_ARG_STRIPBLANKS_ALL AND CG_ARG_NO_STRIPBLANKS_ALL)
         set(CG_ERRMSG "STRIPBLANKS_ALL and NO_STRIPBLANKS_ALL simultaneously")
         set(CG_ERRMSG "${CG_ERRMSG} set. In function COMPILE_GRESOURCES.")
         message(FATAL_ERROR ${CG_ERRMSG})
-    endif()
+    endif ()
     if (CG_ARG_TOPIXDATA_ALL AND CG_ARG_NO_TOPIXDATA_ALL)
         set(CG_ERRMSG "TOPIXDATA_ALL and NO_TOPIXDATA_ALL simultaneously set.")
         set(CG_ERRMSG "${CG_ERRMSG} In function COMPILE_GRESOURCES.")
         message(FATAL_ERROR ${CG_ERRMSG})
-    endif()
+    endif ()
 
     # Check if there are any resources.
     if (NOT CG_ARG_RESOURCES)
         set(CG_ERRMSG "No resource files to process. In function")
         set(CG_ERRMSG "${CG_ERRMSG} COMPILE_GRESOURCES.")
         message(FATAL_ERROR ${CG_ERRMSG})
-    endif()
+    endif ()
 
     # Extract all dependencies for targets from resource list.
-    foreach(res ${CG_ARG_RESOURCES})
-        if (NOT(("${res}" STREQUAL "COMPRESS") OR
-                ("${res}" STREQUAL "STRIPBLANKS") OR
-                ("${res}" STREQUAL "TOPIXDATA")))
+    foreach (res ${CG_ARG_RESOURCES})
+        if (NOT (("${res}" STREQUAL "COMPRESS") OR
+        ("${res}" STREQUAL "STRIPBLANKS") OR
+        ("${res}" STREQUAL "TOPIXDATA")))
 
             list(APPEND CG_RESOURCES_DEPENDENCIES "${res}")
-        endif()
-    endforeach()
+        endif ()
+    endforeach ()
 
 
     # Create source directory automatically if not set.
     if (NOT CG_ARG_SOURCE_DIR)
         set(CG_ARG_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-    endif()
+    endif ()
 
     # Replace paths 
-    foreach(res ${CG_ARG_RESOURCES})
-        if (NOT(("${res}" STREQUAL "COMPRESS") OR
-                ("${res}" STREQUAL "STRIPBLANKS") OR
-                ("${res}" STREQUAL "TOPIXDATA")))
+    foreach (res ${CG_ARG_RESOURCES})
+        if (NOT (("${res}" STREQUAL "COMPRESS") OR
+        ("${res}" STREQUAL "STRIPBLANKS") OR
+        ("${res}" STREQUAL "TOPIXDATA")))
 
             string(REPLACE "${CG_ARG_SOURCE_DIR}/" "" RES_FILTERED "${res}")
             list(APPEND CG_RESOURCES_FILTERED "${RES_FILTERED}")
-        else()
+        else ()
             list(APPEND CG_RESOURCES_FILTERED "${res}")
-        endif()
-    endforeach()
+        endif ()
+    endforeach ()
 
     # Construct .gresource.xml path.
     set(CG_XML_FILE_PATH "${CMAKE_CURRENT_BINARY_DIR}/.gresource.xml")
@@ -159,70 +159,70 @@ function(COMPILE_GRESOURCES output xml_out)
     # Generate gresources XML target.
     list(APPEND CG_CMAKE_SCRIPT_ARGS "-D")
     list(APPEND CG_CMAKE_SCRIPT_ARGS "GXML_OUTPUT=${Q}${CG_XML_FILE_PATH}${Q}")
-    if(CG_ARG_COMPRESS_ALL)
+    if (CG_ARG_COMPRESS_ALL)
         list(APPEND CG_CMAKE_SCRIPT_ARGS "-D")
         list(APPEND CG_CMAKE_SCRIPT_ARGS "GXML_COMPRESS_ALL")
-    endif()
-    if(CG_ARG_NO_COMPRESS_ALL)
+    endif ()
+    if (CG_ARG_NO_COMPRESS_ALL)
         list(APPEND CG_CMAKE_SCRIPT_ARGS "-D")
         list(APPEND CG_CMAKE_SCRIPT_ARGS "GXML_NO_COMPRESS_ALL")
-    endif()
-    if(CG_ARG_STRPIBLANKS_ALL)
+    endif ()
+    if (CG_ARG_STRPIBLANKS_ALL)
         list(APPEND CG_CMAKE_SCRIPT_ARGS "-D")
         list(APPEND CG_CMAKE_SCRIPT_ARGS "GXML_STRIPBLANKS_ALL")
-    endif()
-    if(CG_ARG_NO_STRIPBLANKS_ALL)
+    endif ()
+    if (CG_ARG_NO_STRIPBLANKS_ALL)
         list(APPEND CG_CMAKE_SCRIPT_ARGS "-D")
         list(APPEND CG_CMAKE_SCRIPT_ARGS "GXML_NO_STRIPBLANKS_ALL")
-    endif()
-    if(CG_ARG_TOPIXDATA_ALL)
+    endif ()
+    if (CG_ARG_TOPIXDATA_ALL)
         list(APPEND CG_CMAKE_SCRIPT_ARGS "-D")
         list(APPEND CG_CMAKE_SCRIPT_ARGS "GXML_TOPIXDATA_ALL")
-    endif()
-    if(CG_ARG_NO_TOPIXDATA_ALL)
+    endif ()
+    if (CG_ARG_NO_TOPIXDATA_ALL)
         list(APPEND CG_CMAKE_SCRIPT_ARGS "-D")
         list(APPEND CG_CMAKE_SCRIPT_ARGS "GXML_NO_TOPIXDATA_ALL")
-    endif()
+    endif ()
     list(APPEND CG_CMAKE_SCRIPT_ARGS "-D")
     list(APPEND CG_CMAKE_SCRIPT_ARGS "GXML_PREFIX=${Q}${CG_ARG_PREFIX}${Q}")
     list(APPEND CG_CMAKE_SCRIPT_ARGS "-D")
     list(APPEND CG_CMAKE_SCRIPT_ARGS
-         "GXML_RESOURCES=${Q}${CG_RESOURCES_FILTERED}${Q}")
+            "GXML_RESOURCES=${Q}${CG_RESOURCES_FILTERED}${Q}")
     list(APPEND CG_CMAKE_SCRIPT_ARGS "-P")
     list(APPEND CG_CMAKE_SCRIPT_ARGS
-         "${Q}${GCR_CMAKE_MACRO_DIR}/BuildTargetScript.cmake${Q}")
+            "${Q}${GCR_CMAKE_MACRO_DIR}/BuildTargetScript.cmake${Q}")
 
     get_filename_component(CG_XML_FILE_PATH_ONLY_NAME
-                           "${CG_XML_FILE_PATH}" NAME)
+            "${CG_XML_FILE_PATH}" NAME)
     set(CG_XML_CUSTOM_COMMAND_COMMENT
-        "Creating gresources XML file (${CG_XML_FILE_PATH_ONLY_NAME})")
+            "Creating gresources XML file (${CG_XML_FILE_PATH_ONLY_NAME})")
     add_custom_command(OUTPUT ${CG_XML_FILE_PATH}
-                       COMMAND ${CMAKE_COMMAND}
-                       ARGS ${CG_CMAKE_SCRIPT_ARGS}
-                       DEPENDS ${CG_RESOURCES_DEPENDENCIES}
-                       WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
-                       COMMENT ${CG_XML_CUSTOM_COMMAND_COMMENT})
+            COMMAND ${CMAKE_COMMAND}
+            ARGS ${CG_CMAKE_SCRIPT_ARGS}
+            DEPENDS ${CG_RESOURCES_DEPENDENCIES}
+            WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+            COMMENT ${CG_XML_CUSTOM_COMMAND_COMMENT})
 
     # Create target manually if not set (to make sure glib-compile-resources
     # doesn't change behaviour with it's naming standards).
     if (NOT CG_ARG_TARGET)
         set(CG_ARG_TARGET "${CMAKE_CURRENT_BINARY_DIR}/resources")
         set(CG_ARG_TARGET "${CG_ARG_TARGET}.${CG_TARGET_FILE_ENDING}")
-    endif()
+    endif ()
 
 
     # Add compilation target for resources.
     add_custom_command(OUTPUT ${CG_ARG_TARGET}
-                       COMMAND ${GLIB_COMPILE_RESOURCES_EXECUTABLE}
-                       ARGS
-                           ${OPTIONS}
-                           "--target=${Q}${CG_ARG_TARGET}${Q}"
-                           "--sourcedir=${Q}${CG_ARG_SOURCE_DIR}${Q}"
-                           ${CG_GENERATE_COMMAND_LINE}
-                           ${CG_XML_FILE_PATH}
-                       MAIN_DEPENDENCY ${CG_XML_FILE_PATH}
-                       DEPENDS ${CG_RESOURCES_DEPENDENCIES}
-                       WORKING_DIRECTORY ${CMAKE_BUILD_DIR})
+            COMMAND ${GLIB_COMPILE_RESOURCES_EXECUTABLE}
+            ARGS
+            ${OPTIONS}
+            "--target=${Q}${CG_ARG_TARGET}${Q}"
+            "--sourcedir=${Q}${CG_ARG_SOURCE_DIR}${Q}"
+            ${CG_GENERATE_COMMAND_LINE}
+            ${CG_XML_FILE_PATH}
+            MAIN_DEPENDENCY ${CG_XML_FILE_PATH}
+            DEPENDS ${CG_RESOURCES_DEPENDENCIES}
+            WORKING_DIRECTORY ${CMAKE_BUILD_DIR})
 
     # Set output and XML_OUT to parent scope.
     set(${xml_out} ${CG_XML_FILE_PATH} PARENT_SCOPE)

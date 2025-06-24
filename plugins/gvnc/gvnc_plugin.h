@@ -35,10 +35,9 @@
 #include "common/remmina_plugin.h"
 
 #include <gdk/gdkkeysyms.h>
+#include <vncaudiopulse.h>
 #include <vncdisplay.h>
 #include <vncutil.h>
-#include <vncaudiopulse.h>
-
 
 #ifndef GDK_Return
 #define GDK_Return GDK_KEY_Return
@@ -86,45 +85,46 @@
 #define GDK_F11 GDK_KEY_F11
 #endif
 
-#define GET_PLUGIN_DATA(gp) (GVncPluginData *)g_object_get_data(G_OBJECT(gp), "plugin-data")
+#define GET_PLUGIN_DATA(gp)                                                    \
+  (GVncPluginData *)g_object_get_data(G_OBJECT(gp), "plugin-data")
 
-#define REMMINA_PLUGIN_INFO(fmt, ...) \
-		remmina_plugin_service->_remmina_info(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_INFO(fmt, ...)                                          \
+  remmina_plugin_service->_remmina_info(__func__, fmt, ##__VA_ARGS__)
 
-#define REMMINA_PLUGIN_MESSAGE(fmt, ...) \
-		remmina_plugin_service->_remmina_message(__func, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_MESSAGE(fmt, ...)                                       \
+  remmina_plugin_service->_remmina_message(__func, fmt, ##__VA_ARGS__)
 
-#define REMMINA_PLUGIN_DEBUG(fmt, ...) \
-		remmina_plugin_service->_remmina_debug(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_DEBUG(fmt, ...)                                         \
+  remmina_plugin_service->_remmina_debug(__func__, fmt, ##__VA_ARGS__)
 
-#define REMMINA_PLUGIN_WARNING(fmt, ...) \
-		remmina_plugin_service->_remmina_warning(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_WARNING(fmt, ...)                                       \
+  remmina_plugin_service->_remmina_warning(__func__, fmt, ##__VA_ARGS__)
 
 /* This will intentionally crash Remmina */
-#define REMMINA_PLUGIN_ERROR(fmt, ...) \
-		remmina_plugin_service->_remmina_error(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_ERROR(fmt, ...)                                         \
+  remmina_plugin_service->_remmina_error(__func__, fmt, ##__VA_ARGS__)
 
-#define REMMINA_PLUGIN_CRITICAL(fmt, ...) \
-		remmina_plugin_service->_remmina_critical(__func__, fmt, ##__VA_ARGS__)
-#define REMMINA_PLUGIN_AUDIT(fmt, ...) \
-		remmina_plugin_service->_remmina_audit(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_CRITICAL(fmt, ...)                                      \
+  remmina_plugin_service->_remmina_critical(__func__, fmt, ##__VA_ARGS__)
+#define REMMINA_PLUGIN_AUDIT(fmt, ...)                                         \
+  remmina_plugin_service->_remmina_audit(__func__, fmt, ##__VA_ARGS__)
 
 typedef struct _GVncPluginData {
-	GtkWidget *	box;
-	GtkWidget *	vnc;
-	VncConnection * conn;
-	VncAudioPulse * pa;
-	gchar *		error_msg;
-	gchar *		clipstr;
-	gulong		signal_clipboard;
-	gint		depth_profile;
-	gint		shared;
-	gboolean	lossy_encoding;
-	gboolean	viewonly;
-	gint		width;
-	gint		height;
-	gint		fd;
-	gchar *		addr;
+  GtkWidget *box;
+  GtkWidget *vnc;
+  VncConnection *conn;
+  VncAudioPulse *pa;
+  gchar *error_msg;
+  gchar *clipstr;
+  gulong signal_clipboard;
+  gint depth_profile;
+  gint shared;
+  gboolean lossy_encoding;
+  gboolean viewonly;
+  gint width;
+  gint height;
+  gint fd;
+  gchar *addr;
 } GVncPluginData;
 
 G_BEGIN_DECLS

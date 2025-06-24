@@ -39,23 +39,23 @@ find_package(Threads REQUIRED)
 find_suggested_package(Cups)
 
 set(REMMINA_PLUGIN_RDP_SRCS
-    rdp_plugin.c
-    rdp_plugin.h
-    rdp_event.c
-    rdp_event.h
-    rdp_file.c
-    rdp_file.h
-    rdp_settings.c
-    rdp_settings.h
-    rdp_graphics.c
-    rdp_graphics.h
-    rdp_cliprdr.c
-    rdp_cliprdr.h
-    rdp_monitor.c
-    rdp_monitor.h
-    rdp_channels.c
-    rdp_channels.h
-    )
+        rdp_plugin.c
+        rdp_plugin.h
+        rdp_event.c
+        rdp_event.h
+        rdp_file.c
+        rdp_file.h
+        rdp_settings.c
+        rdp_settings.h
+        rdp_graphics.c
+        rdp_graphics.h
+        rdp_cliprdr.c
+        rdp_cliprdr.h
+        rdp_monitor.c
+        rdp_monitor.h
+        rdp_channels.c
+        rdp_channels.h
+)
 
 add_definitions(-DFREERDP_REQUIRED_MAJOR=${FREERDP_REQUIRED_MAJOR})
 add_definitions(-DFREERDP_REQUIRED_MINOR=${FREERDP_REQUIRED_MINOR})
@@ -67,22 +67,22 @@ set_target_properties(remmina-plugin-rdp PROPERTIES NO_SONAME 1)
 
 include_directories(${REMMINA_COMMON_INCLUDE_DIRS} ${FreeRDP-Client_INCLUDE_DIR} ${FreeRDP_INCLUDE_DIR} ${WinPR_INCLUDE_DIR})
 target_link_libraries(remmina-plugin-rdp
-    ${REMMINA_COMMON_LIBRARIES} freerdp-client)
+        ${REMMINA_COMMON_LIBRARIES} freerdp-client)
 
-if(CUPS_FOUND)
+if (CUPS_FOUND)
     add_definitions(-DHAVE_CUPS)
     include_directories(${CUPS_INCLUDE_DIR})
     target_link_libraries(remmina-plugin-rdp
-        ${REMMINA_COMMON_LIBRARIES} freerdp-client ${CUPS_LIBRARIES})
-endif()
+            ${REMMINA_COMMON_LIBRARIES} freerdp-client ${CUPS_LIBRARIES})
+endif ()
 
 install(TARGETS remmina-plugin-rdp DESTINATION ${REMMINA_PLUGINDIR})
 
 install(FILES
-    scalable/emblems/org.remmina.Remmina-rdp-ssh-symbolic.svg
-    scalable/emblems/org.remmina.Remmina-rdp-symbolic.svg
-    DESTINATION ${APPICONSCALE_EMBLEMS_DIR})
+        scalable/emblems/org.remmina.Remmina-rdp-ssh-symbolic.svg
+        scalable/emblems/org.remmina.Remmina-rdp-symbolic.svg
+        DESTINATION ${APPICONSCALE_EMBLEMS_DIR})
 
-if(WITH_ICON_CACHE)
+if (WITH_ICON_CACHE)
     gtk_update_icon_cache("${REMMINA_DATADIR}/icons/hicolor")
-endif()
+endif ()

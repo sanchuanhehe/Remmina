@@ -35,12 +35,13 @@
 
 #pragma once
 
-#include <gtk/gtk.h>
 #include "remmina_main.h"
+#include <gtk/gtk.h>
 
 G_BEGIN_DECLS
 
 /* Open a new connection window for a .remmina file */
-gboolean remmina_external_tools_from_filename(RemminaMain *remminamain, gchar *remminafilename);
+gboolean remmina_external_tools_from_filename(RemminaMain *remminamain,
+                                              gchar *remminafilename);
 
 G_END_DECLS

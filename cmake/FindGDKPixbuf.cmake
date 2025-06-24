@@ -30,51 +30,51 @@
 find_package(PkgConfig)
 
 set(GDKPixbuf_DEPS
-  GLib)
+        GLib)
 
-if(PKG_CONFIG_FOUND)
-  pkg_search_module(GDKPixbuf_PKG gdk-pixbuf-2.0)
-endif()
+if (PKG_CONFIG_FOUND)
+    pkg_search_module(GDKPixbuf_PKG gdk-pixbuf-2.0)
+endif ()
 
 find_library(GDKPixbuf_LIBRARY gdk_pixbuf-2.0 HINTS ${GDKPixbuf_PKG_LIBRARY_DIRS})
 set(GDKPixbuf "gdk_pixbuf-2.0")
 
-if(GDKPixbuf_LIBRARY)
-  add_library(${GDKPixbuf} SHARED IMPORTED)
-  set_property(TARGET ${GDKPixbuf} PROPERTY IMPORTED_LOCATION "${GDKPixbuf_LIBRARY}")
-  set_property(TARGET ${GDKPixbuf} PROPERTY INTERFACE_COMPILE_OPTIONS "${GDKPixbuf_PKG_CFLAGS_OTHER}")
+if (GDKPixbuf_LIBRARY)
+    add_library(${GDKPixbuf} SHARED IMPORTED)
+    set_property(TARGET ${GDKPixbuf} PROPERTY IMPORTED_LOCATION "${GDKPixbuf_LIBRARY}")
+    set_property(TARGET ${GDKPixbuf} PROPERTY INTERFACE_COMPILE_OPTIONS "${GDKPixbuf_PKG_CFLAGS_OTHER}")
 
-  set(GDKPixbuf_INCLUDE_DIRS)
+    set(GDKPixbuf_INCLUDE_DIRS)
 
-  find_path(GDKPixbuf_INCLUDE_DIR "gdk-pixbuf/gdk-pixbuf.h"
-    HINTS ${GDKPixbuf_PKG_INCLUDE_DIRS})
+    find_path(GDKPixbuf_INCLUDE_DIR "gdk-pixbuf/gdk-pixbuf.h"
+            HINTS ${GDKPixbuf_PKG_INCLUDE_DIRS})
 
-  if(GDKPixbuf_INCLUDE_DIR)
-    file(STRINGS "${GDKPixbuf_INCLUDE_DIR}/gdk-pixbuf/gdk-pixbuf-features.h" GDKPixbuf_VERSION REGEX "^#define GDKPIXBUF_VERSION \\\"[^\\\"]+\\\"")
-    string(REGEX REPLACE "^#define GDKPIXBUF_VERSION \\\"([0-9]+)\\.([0-9]+)\\.([0-9]+)\\\"$" "\\1.\\2.\\3" GDKPixbuf_VERSION "${GDKPixbuf_VERSION}")
+    if (GDKPixbuf_INCLUDE_DIR)
+        file(STRINGS "${GDKPixbuf_INCLUDE_DIR}/gdk-pixbuf/gdk-pixbuf-features.h" GDKPixbuf_VERSION REGEX "^#define GDKPIXBUF_VERSION \\\"[^\\\"]+\\\"")
+        string(REGEX REPLACE "^#define GDKPIXBUF_VERSION \\\"([0-9]+)\\.([0-9]+)\\.([0-9]+)\\\"$" "\\1.\\2.\\3" GDKPixbuf_VERSION "${GDKPixbuf_VERSION}")
 
-    list(APPEND GDKPixbuf_INCLUDE_DIRS ${GDKPixbuf_INCLUDE_DIR})
-    set_property(TARGET ${GDKPixbuf} PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${GDKPixbuf_INCLUDE_DIR}")
-  endif()
-endif()
+        list(APPEND GDKPixbuf_INCLUDE_DIRS ${GDKPixbuf_INCLUDE_DIR})
+        set_property(TARGET ${GDKPixbuf} PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${GDKPixbuf_INCLUDE_DIR}")
+    endif ()
+endif ()
 
 set(GDKPixbuf_DEPS_FOUND_VARS)
-foreach(gdkpixbuf_dep ${GDKPixbuf_DEPS})
-  find_package(${gdkpixbuf_dep})
+foreach (gdkpixbuf_dep ${GDKPixbuf_DEPS})
+    find_package(${gdkpixbuf_dep})
 
-  list(APPEND GDKPixbuf_DEPS_FOUND_VARS "${gdkpixbuf_dep}_FOUND")
-  list(APPEND GDKPixbuf_INCLUDE_DIRS ${${gdkpixbuf_dep}_INCLUDE_DIRS})
+    list(APPEND GDKPixbuf_DEPS_FOUND_VARS "${gdkpixbuf_dep}_FOUND")
+    list(APPEND GDKPixbuf_INCLUDE_DIRS ${${gdkpixbuf_dep}_INCLUDE_DIRS})
 
-  set_property (TARGET ${GDKPixbuf} APPEND PROPERTY INTERFACE_LINK_LIBRARIES "${${gdkpixbuf_dep}}")
-endforeach(gdkpixbuf_dep)
+    set_property(TARGET ${GDKPixbuf} APPEND PROPERTY INTERFACE_LINK_LIBRARIES "${${gdkpixbuf_dep}}")
+endforeach (gdkpixbuf_dep)
 
 include(FindPackageHandleStandardArgs)
 find_package_handle_standard_args(GDKPixbuf
-    REQUIRED_VARS
-      GDKPixbuf_LIBRARY
-      GDKPixbuf_INCLUDE_DIRS
-      ${GDKPixbuf_DEPS_FOUND_VARS}
-    VERSION_VAR
-      GDKPixbuf_VERSION)
+        REQUIRED_VARS
+        GDKPixbuf_LIBRARY
+        GDKPixbuf_INCLUDE_DIRS
+        ${GDKPixbuf_DEPS_FOUND_VARS}
+        VERSION_VAR
+        GDKPixbuf_VERSION)
 
 unset(GDKPixbuf_DEPS_FOUND_VARS)

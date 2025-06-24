@@ -34,8 +34,8 @@
  */
 #pragma once
 
-#include <glib.h>
 #include "json-glib/json-glib.h"
+#include <glib.h>
 
 G_BEGIN_DECLS
 
@@ -44,11 +44,15 @@ G_BEGIN_DECLS
 #define PERIODIC_UPLOAD_URL "https://info.remmina.org/info/upload_stats"
 #define INFO_REQUEST_URL "https://info.remmina.org/info/handshake"
 
-#define RED_TEXT(str) g_markup_printf_escaped("<span color=\"red\">%s</span>", str)
-#define GREEN_TEXT(str) g_markup_printf_escaped("<span color=\"green\">%s</span>", str)
-#define GRAY_TEXT(str) g_markup_printf_escaped("<span color=\"gray\">%s</span>", str)
+#define RED_TEXT(str)                                                          \
+  g_markup_printf_escaped("<span color=\"red\">%s</span>", str)
+#define GREEN_TEXT(str)                                                        \
+  g_markup_printf_escaped("<span color=\"green\">%s</span>", str)
+#define GRAY_TEXT(str)                                                         \
+  g_markup_printf_escaped("<span color=\"gray\">%s</span>", str)
 
 void remmina_curl_handshake(gpointer data);
-void remmina_curl_compose_message(gchar* body, char* type, char* url, gpointer data);
+void remmina_curl_compose_message(gchar *body, char *type, char *url,
+                                  gpointer data);
 
 G_END_DECLS

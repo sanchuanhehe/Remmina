@@ -36,14 +36,19 @@
 
 #pragma once
 
-#include <glib.h>
 #include "common/remmina_plugin.h"
+#include <glib.h>
 
 G_BEGIN_DECLS
 
-gboolean remmina_spice_file_import_test(RemminaFilePlugin *plugin, const gchar *from_file);
-RemminaFile *remmina_spice_file_import(RemminaFilePlugin *plugin, const gchar *from_file);
-gboolean remmina_spice_file_export_test(RemminaFilePlugin *plugin, RemminaFile *remminafile);
-gboolean remmina_spice_file_export(RemminaFilePlugin *plugin, RemminaFile *remminafile, const gchar *to_file);
+gboolean remmina_spice_file_import_test(RemminaFilePlugin *plugin,
+                                        const gchar *from_file);
+RemminaFile *remmina_spice_file_import(RemminaFilePlugin *plugin,
+                                       const gchar *from_file);
+gboolean remmina_spice_file_export_test(RemminaFilePlugin *plugin,
+                                        RemminaFile *remminafile);
+gboolean remmina_spice_file_export(RemminaFilePlugin *plugin,
+                                   RemminaFile *remminafile,
+                                   const gchar *to_file);
 
 G_END_DECLS

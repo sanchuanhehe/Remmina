@@ -30,65 +30,65 @@
 find_package(PkgConfig)
 
 set(Pango_DEPS
-  GLib)
+        GLib)
 
 # Harfbuzz
 pkg_check_modules(PC_HB harfbuzz)
 find_path(HB_INCLUDE_DIR
-    NAMES hb.h
-    HINTS ${PC_HB_INCLUDE_DIRS}
-    PATH_SUFFIXES harfbuzz
-    )
+        NAMES hb.h
+        HINTS ${PC_HB_INCLUDE_DIRS}
+        PATH_SUFFIXES harfbuzz
+)
 
-if(PKG_CONFIG_FOUND)
-  pkg_search_module(Pango_PKG pango)
-endif()
+if (PKG_CONFIG_FOUND)
+    pkg_search_module(Pango_PKG pango)
+endif ()
 
 find_library(Pango_LIBRARY pango-1.0 HINTS ${Pango_PKG_LIBRARY_DIRS})
 set(Pango pango-1.0)
 
-if(Pango_LIBRARY AND NOT Pango_FOUND)
-  add_library(${Pango} SHARED IMPORTED)
-  set_property(TARGET ${Pango} PROPERTY IMPORTED_LOCATION "${Pango_LIBRARY}")
-  set_property(TARGET ${Pango} PROPERTY INTERFACE_COMPILE_OPTIONS "${Pango_PKG_CFLAGS_OTHER}")
+if (Pango_LIBRARY AND NOT Pango_FOUND)
+    add_library(${Pango} SHARED IMPORTED)
+    set_property(TARGET ${Pango} PROPERTY IMPORTED_LOCATION "${Pango_LIBRARY}")
+    set_property(TARGET ${Pango} PROPERTY INTERFACE_COMPILE_OPTIONS "${Pango_PKG_CFLAGS_OTHER}")
 
-  find_path(Pango_INCLUDE_DIR "pango/pango.h"
-    HINTS ${Pango_PKG_INCLUDE_DIRS})
+    find_path(Pango_INCLUDE_DIR "pango/pango.h"
+            HINTS ${Pango_PKG_INCLUDE_DIRS})
 
-  if(Pango_INCLUDE_DIR)
-    file(STRINGS "${Pango_INCLUDE_DIR}/pango/pango-features.h" Pango_MAJOR_VERSION REGEX "^#define PANGO_VERSION_MAJOR +\\(?([0-9]+)\\)?$")
-    string(REGEX REPLACE "^#define PANGO_VERSION_MAJOR \\(?([0-9]+)\\)?" "\\1" Pango_MAJOR_VERSION "${Pango_MAJOR_VERSION}")
-    file(STRINGS "${Pango_INCLUDE_DIR}/pango/pango-features.h" Pango_MINOR_VERSION REGEX "^#define PANGO_VERSION_MINOR +\\(?([0-9]+)\\)?$")
-    string(REGEX REPLACE "^#define PANGO_VERSION_MINOR \\(?([0-9]+)\\)?" "\\1" Pango_MINOR_VERSION "${Pango_MINOR_VERSION}")
-    file(STRINGS "${Pango_INCLUDE_DIR}/pango/pango-features.h" Pango_MICRO_VERSION REGEX "^#define PANGO_VERSION_MICRO +\\(?([0-9]+)\\)?$")
-    string(REGEX REPLACE "^#define PANGO_VERSION_MICRO \\(?([0-9]+)\\)?" "\\1" Pango_MICRO_VERSION "${Pango_MICRO_VERSION}")
-    set(Pango_VERSION "${Pango_MAJOR_VERSION}.${Pango_MINOR_VERSION}.${Pango_MICRO_VERSION}")
-    unset(Pango_MAJOR_VERSION)
-    unset(Pango_MINOR_VERSION)
-    unset(Pango_MICRO_VERSION)
+    if (Pango_INCLUDE_DIR)
+        file(STRINGS "${Pango_INCLUDE_DIR}/pango/pango-features.h" Pango_MAJOR_VERSION REGEX "^#define PANGO_VERSION_MAJOR +\\(?([0-9]+)\\)?$")
+        string(REGEX REPLACE "^#define PANGO_VERSION_MAJOR \\(?([0-9]+)\\)?" "\\1" Pango_MAJOR_VERSION "${Pango_MAJOR_VERSION}")
+        file(STRINGS "${Pango_INCLUDE_DIR}/pango/pango-features.h" Pango_MINOR_VERSION REGEX "^#define PANGO_VERSION_MINOR +\\(?([0-9]+)\\)?$")
+        string(REGEX REPLACE "^#define PANGO_VERSION_MINOR \\(?([0-9]+)\\)?" "\\1" Pango_MINOR_VERSION "${Pango_MINOR_VERSION}")
+        file(STRINGS "${Pango_INCLUDE_DIR}/pango/pango-features.h" Pango_MICRO_VERSION REGEX "^#define PANGO_VERSION_MICRO +\\(?([0-9]+)\\)?$")
+        string(REGEX REPLACE "^#define PANGO_VERSION_MICRO \\(?([0-9]+)\\)?" "\\1" Pango_MICRO_VERSION "${Pango_MICRO_VERSION}")
+        set(Pango_VERSION "${Pango_MAJOR_VERSION}.${Pango_MINOR_VERSION}.${Pango_MICRO_VERSION}")
+        unset(Pango_MAJOR_VERSION)
+        unset(Pango_MINOR_VERSION)
+        unset(Pango_MICRO_VERSION)
 
-    list(APPEND Pango_INCLUDE_DIRS ${PC_HB_INCLUDE_DIRS} ${Pango_INCLUDE_DIR})
-    set_property(TARGET ${Pango} PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${Pango_INCLUDE_DIR}")
-  endif()
-endif()
+        list(APPEND Pango_INCLUDE_DIRS ${PC_HB_INCLUDE_DIRS} ${Pango_INCLUDE_DIR})
+        set_property(TARGET ${Pango} PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${Pango_INCLUDE_DIR}")
+    endif ()
+endif ()
 
 set(Pango_DEPS_FOUND_VARS)
-foreach(pango_dep ${Pango_DEPS})
-  find_package(${pango_dep})
+foreach (pango_dep ${Pango_DEPS})
+    find_package(${pango_dep})
 
-  list(APPEND Pango_DEPS_FOUND_VARS "${pango_dep}_FOUND")
-  list(APPEND Pango_INCLUDE_DIRS ${${pango_dep}_INCLUDE_DIRS})
+    list(APPEND Pango_DEPS_FOUND_VARS "${pango_dep}_FOUND")
+    list(APPEND Pango_INCLUDE_DIRS ${${pango_dep}_INCLUDE_DIRS})
 
-  set_property (TARGET "${Pango}" APPEND PROPERTY INTERFACE_LINK_LIBRARIES "${${pango_dep}}")
-endforeach(pango_dep)
+    set_property(TARGET "${Pango}" APPEND PROPERTY INTERFACE_LINK_LIBRARIES "${${pango_dep}}")
+endforeach (pango_dep)
 
 include(FindPackageHandleStandardArgs)
 find_package_handle_standard_args(Pango
-    REQUIRED_VARS
-    Pango_LIBRARY
-    Pango_INCLUDE_DIRS
-    ${Pango_DEPS_FOUND_VARS}
-    VERSION_VAR
-    Pango_VERSION)
+        REQUIRED_VARS
+        Pango_LIBRARY
+        Pango_INCLUDE_DIRS
+        ${Pango_DEPS_FOUND_VARS}
+        VERSION_VAR
+        Pango_VERSION)
 
 unset(Pango_DEPS_FOUND_VARS)

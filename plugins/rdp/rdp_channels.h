@@ -33,19 +33,18 @@
  *
  */
 
-
 #pragma once
 
-#include <glib.h>
-#include <freerdp/version.h>
-#include <freerdp/freerdp.h>
 #include <freerdp/client/channels.h>
-#include <freerdp/client/rdpei.h>
-#include <freerdp/client/tsmf.h>
-#include <freerdp/client/rail.h>
 #include <freerdp/client/cliprdr.h>
-#include <freerdp/client/rdpgfx.h>
 #include <freerdp/client/encomsp.h>
+#include <freerdp/client/rail.h>
+#include <freerdp/client/rdpei.h>
+#include <freerdp/client/rdpgfx.h>
+#include <freerdp/client/tsmf.h>
+#include <freerdp/freerdp.h>
+#include <freerdp/version.h>
+#include <glib.h>
 
 G_BEGIN_DECLS
 
@@ -55,8 +54,9 @@ G_BEGIN_DECLS
 #define CONST_ARG
 #endif
 
-void remmina_rdp_OnChannelConnectedEventHandler(void *context, CONST_ARG ChannelConnectedEventArgs *e);
-void remmina_rdp_OnChannelDisconnectedEventHandler(void *context, CONST_ARG ChannelDisconnectedEventArgs *e);
-
+void remmina_rdp_OnChannelConnectedEventHandler(
+    void *context, CONST_ARG ChannelConnectedEventArgs *e);
+void remmina_rdp_OnChannelDisconnectedEventHandler(
+    void *context, CONST_ARG ChannelDisconnectedEventArgs *e);
 
 G_END_DECLS

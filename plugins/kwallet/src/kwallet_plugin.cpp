@@ -33,57 +33,47 @@
  *
  */
 
-
 #include "kwallet_plugin.h"
 #include <KWallet>
 
-static KWallet::Wallet* wallet;
+static KWallet::Wallet *wallet;
 
 static char folderName[] = "Remmina";
 
-int rp_kwallet_init(void)
-{
-	QString s = KWallet::Wallet::LocalWallet();
-	wallet = KWallet::Wallet::openWallet(s, 0);
-	if (!wallet) {
-		return 0;
-	}
+int rp_kwallet_init(void) {
+  QString s = KWallet::Wallet::LocalWallet();
+  wallet = KWallet::Wallet::openWallet(s, 0);
+  if (!wallet) {
+    return 0;
+  }
 
-	if (!wallet->createFolder(folderName)) {
-		delete wallet;
-		return 0;
-	}
-	if (!wallet->setFolder(folderName)) {
-		delete wallet;
-		return 0;
-	}
+  if (!wallet->createFolder(folderName)) {
+    delete wallet;
+    return 0;
+  }
+  if (!wallet->setFolder(folderName)) {
+    delete wallet;
+    return 0;
+  }
 
-	return 1;
+  return 1;
 }
 
-int rp_kwallet_is_service_available(void)
-{
-	return wallet != 0;
+int rp_kwallet_is_service_available(void) { return wallet != 0; }
+
+void rp_kwallet_store_password(const char *key, const char *password) {
+  wallet->writePassword(key, password);
 }
 
-void rp_kwallet_store_password(const char *key, const char *password)
-{
-    wallet->writePassword(key, password);
+char *rp_kwallet_get_password(const char *key) {
+  QString password;
+  if (wallet->readPassword(key, password) != 0) {
+    return NULL;
+  }
+  QByteArray pba = password.toUtf8();
+  char *cpassword = (char *)malloc(pba.size() + 1);
+  strcpy(cpassword, pba.data());
+  return cpassword;
 }
 
-char *rp_kwallet_get_password(const char *key)
-{
-    QString password;
-    if (wallet->readPassword(key, password) != 0) {
-        return NULL;
-    }
-    QByteArray pba = password.toUtf8();
-    char *cpassword = (char *)malloc(pba.size()+1);
-    strcpy(cpassword, pba.data());
-    return cpassword;
-}
-
-void rp_kwallet_delete_password(const char *key)
-{
-    wallet->removeEntry(key);
-}
+void rp_kwallet_delete_password(const char *key) { wallet->removeEntry(key); }

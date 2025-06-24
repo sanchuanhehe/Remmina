@@ -13,101 +13,101 @@ find_package(PkgConfig)
 
 MACRO(FFMPEG_FIND varname shortname headername)
 
-  IF(NOT WIN32)
+    IF (NOT WIN32)
         PKG_CHECK_MODULES(PC_${varname} ${shortname})
 
-        FIND_PATH(${varname}_INCLUDE_DIR "${shortname}/${headername}" 
-            HINTS ${PC_${varname}_INCLUDEDIR} ${PC_${varname}_INCLUDE_DIRS}
-            NO_DEFAULT_PATH
-            )
-    ELSE()
+        FIND_PATH(${varname}_INCLUDE_DIR "${shortname}/${headername}"
+                HINTS ${PC_${varname}_INCLUDEDIR} ${PC_${varname}_INCLUDE_DIRS}
+                NO_DEFAULT_PATH
+        )
+    ELSE ()
         FIND_PATH(${varname}_INCLUDE_DIR "${shortname}/${headername}")
-    ENDIF()
-        
-    IF(${varname}_INCLUDE_DIR STREQUAL "${varname}_INCLUDE_DIR-NOTFOUND")
+    ENDIF ()
+
+    IF (${varname}_INCLUDE_DIR STREQUAL "${varname}_INCLUDE_DIR-NOTFOUND")
         message(STATUS "Look for newer structure")
-        IF(NOT WIN32)
+        IF (NOT WIN32)
             PKG_CHECK_MODULES(PC_${varname} "lib${shortname}")
 
             FIND_PATH(${varname}_INCLUDE_DIR "lib${shortname}/${headername}"
-                HINTS ${PC_${varname}_INCLUDEDIR} ${PC_${varname}_INCLUDE_DIRS}
-                NO_DEFAULT_PATH
-                )
-        ELSE()
+                    HINTS ${PC_${varname}_INCLUDEDIR} ${PC_${varname}_INCLUDE_DIRS}
+                    NO_DEFAULT_PATH
+            )
+        ELSE ()
             FIND_PATH(${varname}_INCLUDE_DIR "lib${shortname}/${headername}")
-            IF(${${varname}_INCLUDE_DIR} STREQUAL "${varname}_INCLUDE_DIR-NOTFOUND")
+            IF (${${varname}_INCLUDE_DIR} STREQUAL "${varname}_INCLUDE_DIR-NOTFOUND")
                 #Desperate times call for desperate measures
                 MESSAGE(STATUS "globbing...")
                 FILE(GLOB_RECURSE ${varname}_INCLUDE_DIR "/ffmpeg*/${headername}")
                 MESSAGE(STATUS "found: ${${varname}_INCLUDE_DIR}")
-                IF(${varname}_INCLUDE_DIR)
+                IF (${varname}_INCLUDE_DIR)
                     GET_FILENAME_COMPONENT(${varname}_INCLUDE_DIR "${${varname}_INCLUDE_DIR}" PATH)
                     GET_FILENAME_COMPONENT(${varname}_INCLUDE_DIR "${${varname}_INCLUDE_DIR}" PATH)
-                ELSE()
+                ELSE ()
                     SET(${varname}_INCLUDE_DIR "${varname}_INCLUDE_DIR-NOTFOUND")
-                ENDIF()
-            ENDIF()
-        ENDIF()
-    ENDIF()
+                ENDIF ()
+            ENDIF ()
+        ENDIF ()
+    ENDIF ()
 
 
-    IF(${${varname}_INCLUDE_DIR} STREQUAL "${varname}_INCLUDE_DIR-NOTFOUND")
+    IF (${${varname}_INCLUDE_DIR} STREQUAL "${varname}_INCLUDE_DIR-NOTFOUND")
         MESSAGE(STATUS "Can't find includes for ${shortname}...")
-    ELSE()
+    ELSE ()
         MESSAGE(STATUS "Found ${shortname} include dirs: ${${varname}_INCLUDE_DIR}")
 
-#        GET_DIRECTORY_PROPERTY(FFMPEG_PARENT DIRECTORY ${${varname}_INCLUDE_DIR} PARENT_DIRECTORY)
+        #        GET_DIRECTORY_PROPERTY(FFMPEG_PARENT DIRECTORY ${${varname}_INCLUDE_DIR} PARENT_DIRECTORY)
         GET_FILENAME_COMPONENT(FFMPEG_PARENT ${${varname}_INCLUDE_DIR} PATH)
         MESSAGE(STATUS "Using FFMpeg dir parent as hint: ${FFMPEG_PARENT}")
 
-        IF(NOT WIN32)
+        IF (NOT WIN32)
             FIND_LIBRARY(${varname}_LIBRARIES NAMES ${shortname}
-                HINTS ${PC_${varname}_LIBDIR} ${PC_${varname}_LIBRARY_DIR} ${FFMPEG_PARENT})
-        ELSE()
-#            FIND_PATH(${varname}_LIBRARIES "${shortname}.dll.a" HINTS ${FFMPEG_PARENT})
-            FILE(GLOB_RECURSE ${varname}_LIBRARIES "${FFMPEG_PARENT}/*${shortname}.lib") 
+                    HINTS ${PC_${varname}_LIBDIR} ${PC_${varname}_LIBRARY_DIR} ${FFMPEG_PARENT})
+        ELSE ()
+            #            FIND_PATH(${varname}_LIBRARIES "${shortname}.dll.a" HINTS ${FFMPEG_PARENT})
+            FILE(GLOB_RECURSE ${varname}_LIBRARIES "${FFMPEG_PARENT}/*${shortname}.lib")
             # GLOBing is very bad... but windows sux, this is the only thing that works
-        ENDIF()
+        ENDIF ()
 
-        IF(${varname}_LIBRARIES STREQUAL "${varname}_LIBRARIES-NOTFOUND")
+        IF (${varname}_LIBRARIES STREQUAL "${varname}_LIBRARIES-NOTFOUND")
             MESSAGE(STATUS "look for newer structure for library")
             FIND_LIBRARY(${varname}_LIBRARIES NAMES lib${shortname}
-                HINTS ${PC_${varname}_LIBDIR} ${PC_${varname}_LIBRARY_DIR} ${FFMPEG_PARENT})
-        ENDIF()
+                    HINTS ${PC_${varname}_LIBDIR} ${PC_${varname}_LIBRARY_DIR} ${FFMPEG_PARENT})
+        ENDIF ()
 
 
-        IF(${varname}_LIBRARIES STREQUAL "${varname}_LIBRARIES-NOTFOUND")
+        IF (${varname}_LIBRARIES STREQUAL "${varname}_LIBRARIES-NOTFOUND")
             MESSAGE(STATUS "Can't find lib for ${shortname}...")
-        ELSE()
+        ELSE ()
             MESSAGE(STATUS "Found ${shortname} libs: ${${varname}_LIBRARIES}")
-        ENDIF()
+        ENDIF ()
 
 
-        IF(NOT ${varname}_INCLUDE_DIR STREQUAL "${varname}_INCLUDE_DIR-NOTFOUND"
-            AND NOT ${varname}_LIBRARIES STREQUAL ${varname}_LIBRARIES-NOTFOUND)
+        IF (NOT ${varname}_INCLUDE_DIR STREQUAL "${varname}_INCLUDE_DIR-NOTFOUND"
+                AND NOT ${varname}_LIBRARIES STREQUAL ${varname}_LIBRARIES-NOTFOUND)
 
             MESSAGE(STATUS "found ${shortname}: include ${${varname}_INCLUDE_DIR} lib ${${varname}_LIBRARIES}")
             SET(FFMPEG_${varname}_FOUND 1)
             SET(FFMPEG_${varname}_INCLUDE_DIRS ${${varname}_INCLUDE_DIR})
             SET(FFMPEG_${varname}_LIBS ${${varname}_LIBRARIES})
-        ELSE()
+        ELSE ()
             MESSAGE(STATUS "Can't find ${shortname}")
-        ENDIF()
+        ENDIF ()
 
-    ENDIF()
+    ENDIF ()
 
 ENDMACRO(FFMPEG_FIND)
 
 FFMPEG_FIND(LIBAVFORMAT avformat avformat.h)
-FFMPEG_FIND(LIBAVCODEC  avcodec  avcodec.h)
-FFMPEG_FIND(LIBAVUTIL   avutil   avutil.h)
-FFMPEG_FIND(LIBSWRESAMPLE  swresample  swresample.h)
+FFMPEG_FIND(LIBAVCODEC avcodec avcodec.h)
+FFMPEG_FIND(LIBAVUTIL avutil avutil.h)
+FFMPEG_FIND(LIBSWRESAMPLE swresample swresample.h)
 
 SET(FFMPEG_FOUND "NO")
-IF (FFMPEG_LIBAVFORMAT_FOUND AND 
-     FFMPEG_LIBAVCODEC_FOUND AND 
-     FFMPEG_LIBAVUTIL_FOUND AND
-     FFMPEG_LIBSWRESAMPLE_FOUND
+IF (FFMPEG_LIBAVFORMAT_FOUND AND
+        FFMPEG_LIBAVCODEC_FOUND AND
+        FFMPEG_LIBAVUTIL_FOUND AND
+        FFMPEG_LIBSWRESAMPLE_FOUND
 )
 
 
@@ -118,17 +118,17 @@ IF (FFMPEG_LIBAVFORMAT_FOUND AND
     SET(FFMPEG_LIBRARY_DIRS ${FFMPEG_LIBAVFORMAT_LIBRARY_DIRS})
 
     SET(FFMPEG_LIBRARIES
-        ${FFMPEG_LIBAVFORMAT_LIBS}
-        ${FFMPEG_LIBAVCODEC_LIBS}
-        ${FFMPEG_LIBAVUTIL_LIBS}
-        ${FFMPEG_LIBSWRESAMPLE_LIBS}
+            ${FFMPEG_LIBAVFORMAT_LIBS}
+            ${FFMPEG_LIBAVCODEC_LIBS}
+            ${FFMPEG_LIBAVUTIL_LIBS}
+            ${FFMPEG_LIBSWRESAMPLE_LIBS}
     )
 
 ELSE ()
 
-   MESSAGE(STATUS "Could not find FFMPEG")
+    MESSAGE(STATUS "Could not find FFMPEG")
 
-ENDIF()
+ENDIF ()
 
 message(STATUS ${FFMPEG_LIBRARIES} ${FFMPEG_LIBAVFORMAT_LIBRARIES})
 
@@ -136,6 +136,6 @@ include(FindPackageHandleStandardArgs)
 # handle the QUIETLY and REQUIRED arguments and set FFMPEG_FOUND to TRUE
 # if all listed variables are TRUE
 find_package_handle_standard_args(FFMPEG DEFAULT_MSG
-                                  FFMPEG_LIBRARIES FFMPEG_INCLUDE_DIRS)
+        FFMPEG_LIBRARIES FFMPEG_INCLUDE_DIRS)
 
 mark_as_advanced(FFMPEG_INCLUDE_DIRS FFMPEG_LIBRARY_DIRS FFMPEG_LIBRARIES)

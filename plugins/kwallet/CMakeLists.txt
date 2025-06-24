@@ -31,16 +31,15 @@
 # files in the program, then also delete it here.
 
 
-
 # find_suggested_package(KF5Wallet) has already been run on main CMakeLists.txt
 
 find_suggested_package(KF5Wallet)
-if(KF5Wallet_FOUND)
+if (KF5Wallet_FOUND)
     message(STATUS "KF5Wallet library found.")
     set(REMMINA_PLUGIN_KF5WALLET_SRCS
-        src/kwallet_plugin_main.c
-        src/kwallet_plugin.cpp
-        src/kwallet_plugin.h
+            src/kwallet_plugin_main.c
+            src/kwallet_plugin.cpp
+            src/kwallet_plugin.h
     )
 
     add_library(remmina-plugin-kwallet MODULE ${REMMINA_PLUGIN_KF5WALLET_SRCS})
@@ -51,4 +50,4 @@ if(KF5Wallet_FOUND)
     target_link_libraries(remmina-plugin-kwallet KF5::Wallet ${GLib_LIBRARY})
 
     install(TARGETS remmina-plugin-kwallet DESTINATION ${REMMINA_PLUGINDIR})
-endif()
+endif ()

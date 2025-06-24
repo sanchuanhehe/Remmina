@@ -31,10 +31,10 @@
 # files in the program, then also delete it here.
 
 set(REMMINA_PLUGIN_GVNC_SRCS
-    gvnc_plugin_config.h
-    gvnc_plugin.h
-    gvnc_plugin.c
-    )
+        gvnc_plugin_config.h
+        gvnc_plugin.h
+        gvnc_plugin.c
+)
 
 add_library(remmina-plugin-gvnc MODULE ${REMMINA_PLUGIN_GVNC_SRCS})
 set_target_properties(remmina-plugin-gvnc PROPERTIES PREFIX "")
@@ -46,9 +46,9 @@ target_link_libraries(remmina-plugin-gvnc ${REMMINA_COMMON_LIBRARIES} ${GTK-VNC_
 install(TARGETS remmina-plugin-gvnc DESTINATION ${REMMINA_PLUGINDIR})
 
 install(FILES
-    scalable/emblems/org.remmina.Remmina-gvnc-symbolic.svg
-    DESTINATION ${APPICONSCALE_EMBLEMS_DIR})
+        scalable/emblems/org.remmina.Remmina-gvnc-symbolic.svg
+        DESTINATION ${APPICONSCALE_EMBLEMS_DIR})
 
-if(WITH_ICON_CACHE)
+if (WITH_ICON_CACHE)
     gtk_update_icon_cache("${REMMINA_DATADIR}/icons/hicolor")
-endif()
+endif ()

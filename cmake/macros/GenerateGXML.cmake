@@ -14,8 +14,8 @@ function(GENERATE_GXML xml_path)
     # TOPIXDATA_ALL, NO_TOPIXDATA_ALL     Overrides the TOPIXDATA flag in all
     #                                     registered resources.
     set(GXML_OPTIONS COMPRESS_ALL NO_COMPRESS_ALL
-                     STRIPBLANKS_ALL NO_STRIPBLANKS_ALL
-                     TOPIXDATA_ALL NO_TOPIXDATA_ALL)
+            STRIPBLANKS_ALL NO_STRIPBLANKS_ALL
+            TOPIXDATA_ALL NO_TOPIXDATA_ALL)
 
     # Available one value options:
     # PREFIX     Overrides the resource prefix that is prepended to each
@@ -32,10 +32,10 @@ function(GENERATE_GXML xml_path)
 
     # Parse the arguments.
     cmake_parse_arguments(GXML_ARG
-                          "${GXML_OPTIONS}"
-                          "${GXML_ONEVALUEARGS}"
-                          "${GXML_MULTIVALUEARGS}"
-                          "${ARGN}")
+            "${GXML_OPTIONS}"
+            "${GXML_ONEVALUEARGS}"
+            "${GXML_MULTIVALUEARGS}"
+            "${ARGN}")
 
     # Variable to store the double-quote (") string. Since escaping
     # double-quotes in strings is not possible we need a helper variable that
@@ -51,21 +51,21 @@ function(GENERATE_GXML xml_path)
     # the standard prefix "/" or the override.
     if (GXML_ARG_PREFIX)
         set(GXML_XML_FILE "${GXML_XML_FILE}${GXML_ARG_PREFIX}")
-    else()
+    else ()
         set(GXML_XML_FILE "${GXML_XML_FILE}/")
-    endif()
+    endif ()
 
     set(GXML_XML_FILE "${GXML_XML_FILE}${Q}>")
 
     # Process each resource.
-    foreach(res ${GXML_ARG_RESOURCES})
+    foreach (res ${GXML_ARG_RESOURCES})
         if ("${res}" STREQUAL "COMPRESS")
             set(GXML_COMPRESSION_FLAG ON)
         elseif ("${res}" STREQUAL "STRIPBLANKS")
             set(GXML_STRIPBLANKS_FLAG ON)
         elseif ("${res}" STREQUAL "TOPIXDATA")
             set(GXML_TOPIXDATA_FLAG ON)
-        else()
+        else ()
             # The file name.
             set(GXML_RESOURCE_PATH "${res}")
 
@@ -77,28 +77,28 @@ function(GENERATE_GXML xml_path)
             if ((GXML_ARG_COMPRESS_ALL OR GXML_COMPRESSION_FLAG) AND NOT
                     GXML_ARG_NO_COMPRESS_ALL)
                 set(GXML_RES_LINE "${GXML_RES_LINE} compressed=${Q}true${Q}")
-            endif()
+            endif ()
 
             # Check preprocess flag validity.
             if ((GXML_ARG_STRIPBLANKS_ALL OR GXML_STRIPBLANKS_FLAG) AND
-                    (GXML_ARG_TOPIXDATA_ALL OR GXML_TOPIXDATA_FLAG))
+            (GXML_ARG_TOPIXDATA_ALL OR GXML_TOPIXDATA_FLAG))
                 set(GXML_ERRMSG "Resource preprocessing option conflict. Tried")
                 set(GXML_ERRMSG "${GXML_ERRMSG} to specify both, STRIPBLANKS")
                 set(GXML_ERRMSG "${GXML_ERRMSG} and TOPIXDATA. In resource")
                 set(GXML_ERRMSG "${GXML_ERRMSG} ${GXML_RESOURCE_PATH} in")
                 set(GXML_ERRMSG "${GXML_ERRMSG} function COMPILE_GRESOURCES.")
                 message(FATAL_ERROR ${GXML_ERRMSG})
-            endif()
+            endif ()
 
             if ((GXML_ARG_STRIPBLANKS_ALL OR GXML_STRIPBLANKS_FLAG) AND NOT
                     GXML_ARG_NO_STRIPBLANKS_ALL)
                 set(GXML_RES_LINE "${GXML_RES_LINE} preprocess=")
                 set(GXML_RES_LINE "${GXML_RES_LINE}${Q}xml-stripblanks${Q}")
-            elseif((GXML_ARG_TOPIXDATA_ALL OR GXML_TOPIXDATA_FLAG) AND NOT
-                       GXML_ARG_NO_TOPIXDATA_ALL)
+            elseif ((GXML_ARG_TOPIXDATA_ALL OR GXML_TOPIXDATA_FLAG) AND NOT
+                    GXML_ARG_NO_TOPIXDATA_ALL)
                 set(GXML_RES_LINE "${GXML_RES_LINE} preprocess=")
                 set(GXML_RES_LINE "${GXML_RES_LINE}${Q}to-pixdata${Q}")
-            endif()
+            endif ()
 
             set(GXML_RES_LINE "${GXML_RES_LINE}>${GXML_RESOURCE_PATH}</file>")
 
@@ -109,9 +109,9 @@ function(GENERATE_GXML xml_path)
             unset(GXML_COMPRESSION_FLAG)
             unset(GXML_STRIPBLANKS_FLAG)
             unset(GXML_TOPIXDATA_FLAG)
-        endif()
+        endif ()
 
-    endforeach()
+    endforeach ()
 
     # Append closing nodes.
     set(GXML_XML_FILE "${GXML_XML_FILE}</gresource></gresources>")

@@ -32,56 +32,56 @@
 
 find_package(PkgConfig)
 
-if(PKG_CONFIG_FOUND)
+if (PKG_CONFIG_FOUND)
     #pkg_check_modules(PC_SPICE_PROTOCOL spice-protocol)
     pkg_check_modules(_SPICE spice-client-gtk-3.0)
-endif(PKG_CONFIG_FOUND)
+endif (PKG_CONFIG_FOUND)
 
 find_library(SPICE_CLIENT_GTK3_LIB NAMES spice-client-gtk-3.0
-    PATHS
-    ${_SPICE_LIBRARY_DIRS}
-    ${COMMON_LIB_DIR}
+        PATHS
+        ${_SPICE_LIBRARY_DIRS}
+        ${COMMON_LIB_DIR}
 )
 
 find_library(SPICE_CLIENT_GLIB_LIB NAMES spice-client-glib-2.0
-    PATHS
-    ${_SPICE_LIBRARY_DIRS}
-    ${COMMON_LIB_DIR}
+        PATHS
+        ${_SPICE_LIBRARY_DIRS}
+        ${COMMON_LIB_DIR}
 )
 
-if(SPICE_CLIENT_GTK3_LIB AND SPICE_CLIENT_GLIB_LIB)
+if (SPICE_CLIENT_GTK3_LIB AND SPICE_CLIENT_GLIB_LIB)
     set(SPICE_LIBRARIES ${SPICE_CLIENT_GTK3_LIB} ${SPICE_CLIENT_GLIB_LIB})
     message(STATUS "Spice-Libs: ${SPICE_LIBRARIES}")
-endif()
+endif ()
 
 
 find_path(SPICE_CLIENT_GTK3_INCLUDE_DIR spice-client-gtk.h
-    PATH_SUFFIXES spice-client-gtk-3.0
-    PATHS
-    ${_SPICE_INCLUDE_DIRS}
-    ${COMMON_INCLUDE_DIR}
+        PATH_SUFFIXES spice-client-gtk-3.0
+        PATHS
+        ${_SPICE_INCLUDE_DIRS}
+        ${COMMON_INCLUDE_DIR}
 )
 
 find_path(SPICE_CLIENT_GLIB_INCLUDE_DIR spice-client.h
-    PATH_SUFFIXES spice-client-glib-2.0
-    PATHS
-    ${_SPICE_INCLUDE_DIRS}
-    ${COMMON_INCLUDE_DIR}
+        PATH_SUFFIXES spice-client-glib-2.0
+        PATHS
+        ${_SPICE_INCLUDE_DIRS}
+        ${COMMON_INCLUDE_DIR}
 )
 
 find_path(SPICE_PROTO_INCLUDE_DIR spice/enums.h
-    PATH_SUFFIXES spice-1
-    PATHS
-    ${_SPICE_INCLUDE_DIRS}
-    ${COMMON_INCLUDE_DIR}
+        PATH_SUFFIXES spice-1
+        PATHS
+        ${_SPICE_INCLUDE_DIRS}
+        ${COMMON_INCLUDE_DIR}
 )
 
 
-if(SPICE_CLIENT_GTK3_INCLUDE_DIR AND SPICE_CLIENT_GLIB_INCLUDE_DIR AND SPICE_PROTO_INCLUDE_DIR)
+if (SPICE_CLIENT_GTK3_INCLUDE_DIR AND SPICE_CLIENT_GLIB_INCLUDE_DIR AND SPICE_PROTO_INCLUDE_DIR)
     set(SPICE_INCLUDE_DIRS ${SPICE_CLIENT_GTK3_INCLUDE_DIR} ${SPICE_CLIENT_GLIB_INCLUDE_DIR} ${SPICE_PROTO_INCLUDE_DIR})
     message(STATUS "Spice-Include-Dirs: ${SPICE_INCLUDE_DIRS}")
-endif()
+endif ()
 
-if(SPICE_LIBRARIES AND SPICE_INCLUDE_DIRS)
+if (SPICE_LIBRARIES AND SPICE_INCLUDE_DIRS)
     set(SPICE_FOUND TRUE)
-endif()
+endif ()

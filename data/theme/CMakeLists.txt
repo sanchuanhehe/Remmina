@@ -31,7 +31,7 @@
 # files in the program, then also delete it here.
 
 file(GLOB TERM_COLOR_FILES "${CMAKE_CURRENT_SOURCE_DIR}/*.colors")
-foreach(ITEM ${TERM_COLOR_FILES})
-    list( APPEND FILES_TO_DEPLOY "${ITEM}" )
-endforeach()
-install( FILES ${FILES_TO_DEPLOY} DESTINATION "${REMMINA_THEMEDIR}" )
+foreach (ITEM ${TERM_COLOR_FILES})
+    list(APPEND FILES_TO_DEPLOY "${ITEM}")
+endforeach ()
+install(FILES ${FILES_TO_DEPLOY} DESTINATION "${REMMINA_THEMEDIR}")

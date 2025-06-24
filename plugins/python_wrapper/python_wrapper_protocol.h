@@ -1,6 +1,7 @@
 /*
  * Remmina - The GTK+ Remote Desktop Client
- * Copyright (C) 2014-2023 Antenore Gatta, Giovanni Panozzo, Mathias Winterhalter (ToolsDevler)
+ * Copyright (C) 2014-2023 Antenore Gatta, Giovanni Panozzo, Mathias
+ * Winterhalter (ToolsDevler)
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -34,49 +35,43 @@
 /**
  * @file 	python_wrapper_protocol.h
  *
- * @brief	Contains the specialisation of RemminaPluginFile plugins in Python.
+ * @brief	Contains the specialisation of RemminaPluginFile plugins in
+ * Python.
  */
 
 #pragma once
 
 #include "python_wrapper_common.h"
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // I N C L U D E S
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #include "remmina/plugin.h"
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // A P I
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 G_BEGIN_DECLS
 
 /**
- * Wrapper for a Python object that contains a pointer to an instance of RemminaProtocolFeature.
+ * Wrapper for a Python object that contains a pointer to an instance of
+ * RemminaProtocolFeature.
  */
-typedef struct
-{
-	PyObject_HEAD
-	RemminaProtocolFeatureType type;
-	gint id;
-	PyGeneric* opt1;
-	PyGeneric* opt2;
-	PyGeneric* opt3;
+typedef struct {
+  PyObject_HEAD RemminaProtocolFeatureType type;
+  gint id;
+  PyGeneric *opt1;
+  PyGeneric *opt2;
+  PyGeneric *opt3;
 } PyRemminaProtocolFeature;
 
 /**
  *
  */
-typedef struct
-{
-	PyObject_HEAD
-	PyByteArrayObject* buffer;
-	int bitsPerPixel;
-	int bytesPerPixel;
-	int width;
-	int height;
+typedef struct {
+  PyObject_HEAD PyByteArrayObject *buffer;
+  int bitsPerPixel;
+  int bytesPerPixel;
+  int width;
+  int height;
 } PyRemminaPluginScreenshotData;
 
 /**
@@ -85,25 +80,25 @@ typedef struct
 void python_wrapper_protocol_init(void);
 
 /**
- * @brief	Creates a new instance of the RemminaPluginProtocol, initializes its members and references the wrapper
- * 			functions.
+ * @brief	Creates a new instance of the RemminaPluginProtocol, initializes
+ * its members and references the wrapper functions.
  *
  * @param 	instance The instance of the Python plugin.
  *
  * @return	Returns a new instance of the RemminaPlugin (must be freed!).
  */
-RemminaPlugin* python_wrapper_create_protocol_plugin(PyPlugin* plugin);
+RemminaPlugin *python_wrapper_create_protocol_plugin(PyPlugin *plugin);
 
 /**
  *
  * @return
  */
-PyRemminaProtocolFeature* python_wrapper_protocol_feature_new(void);
+PyRemminaProtocolFeature *python_wrapper_protocol_feature_new(void);
 
 /**
  *
  * @return
  */
-PyRemminaPluginScreenshotData* python_wrapper_screenshot_data_new(void);
+PyRemminaPluginScreenshotData *python_wrapper_screenshot_data_new(void);
 
 G_END_DECLS

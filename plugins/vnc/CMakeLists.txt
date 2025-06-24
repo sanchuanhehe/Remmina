@@ -33,8 +33,8 @@
 
 
 set(REMMINA_PLUGIN_VNC_SRCS
-	vnc_plugin.c
-	vnc_plugin.h
+        vnc_plugin.c
+        vnc_plugin.h
 )
 
 add_library(remmina-plugin-vnc MODULE ${REMMINA_PLUGIN_VNC_SRCS})
@@ -47,10 +47,10 @@ target_link_libraries(remmina-plugin-vnc ${REMMINA_COMMON_LIBRARIES} ${LIBVNCSER
 install(TARGETS remmina-plugin-vnc DESTINATION ${REMMINA_PLUGINDIR})
 
 install(FILES
-    scalable/emblems/org.remmina.Remmina-vnc-ssh-symbolic.svg
-    scalable/emblems/org.remmina.Remmina-vnc-symbolic.svg
-    DESTINATION ${APPICONSCALE_EMBLEMS_DIR})
+        scalable/emblems/org.remmina.Remmina-vnc-ssh-symbolic.svg
+        scalable/emblems/org.remmina.Remmina-vnc-symbolic.svg
+        DESTINATION ${APPICONSCALE_EMBLEMS_DIR})
 
-if(WITH_ICON_CACHE)
+if (WITH_ICON_CACHE)
     gtk_update_icon_cache("${REMMINA_DATADIR}/icons/hicolor")
-endif()
+endif ()
